@@ -22,19 +22,19 @@ source-materials/     ← Official SF template, old project PDF, CV
 assets/               ← Optional screenshots / exports
 ```
 
-## Quick start
+## Open the presentation
 
-1. Open the deck:
-   ```
-   deck/salesforce-fde-interview-deck.html
-   ```
-   - Arrow keys / Space = navigate  
-   - `N` = speaker notes  
+**GitHub Pages (live):**  
+https://juanpablozunigahidalgo.github.io/salesforce-forward-deployed-engineer-2026/
 
-2. Practice Part II with:
-   ```
-   prep/phase1-part2-prep.md
-   ```
+**Local:**
+```powershell
+.\open-deck.ps1
+```
+- Arrow keys / Space = navigate  
+- `N` = speaker notes  
+
+Practice scripts: `prep/phase1-part2-prep.md` · `prep/phase2-parts-i-iii-iv-prep.md`
 
 ## Project case study (Part II)
 
