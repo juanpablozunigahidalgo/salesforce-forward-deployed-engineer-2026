@@ -1121,212 +1121,233 @@
     </div>
   </section>
 
-  <!-- 8 PART III DISCOVERY -->
+  <!-- 8 PART III — WHY THIS AGENT ON SALESFORCE -->
   <section class="slide">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>Discovery Before Prompts</h2>
+        <h2>How I’d Put This Agent on Salesforce</h2>
       </div>
       <span class="time-pill">10 Min · 1 of 4</span>
     </div>
     <div class="content-body">
       <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
-        <p style="margin:0; font-size:16px; line-height:1.45; color:var(--sf-navy);">
-          The cost of loan questions and unsafe onboarding does not change when the cloud does.
-          <strong>Salesforce is now the system of record.</strong>
+        <p style="margin:0; font-size:17px; line-height:1.45; color:var(--sf-navy);">
+          Same Danske problem — expensive loan questions and unsafe onboarding.
+          <strong>On Salesforce, Agentforce owns the conversation; CRM owns the customer.</strong>
         </p>
       </div>
-      <div class="grid-3">
-        <div class="card accent-navy">
-          <h3>Who owns the answers</h3>
-          <p class="soft-note" style="margin:0;">Loan and mortgage wording has one owner. If two sources disagree, the agent stays off that topic.</p>
-        </div>
-        <div class="card accent-blue">
-          <h3>Who owns identity</h3>
-          <p class="soft-note" style="margin:0;">The ID photo is evidence. Bank systems and the Nordic registry remain the truth — same as the demo.</p>
-        </div>
+      <div class="grid-2">
         <div class="card accent-green">
-          <h3>Who may write</h3>
-          <p class="soft-note" style="margin:0;">A customer record is created only after checks pass. Otherwise a person gets the case.</p>
+          <h3>Why this use case fits</h3>
+          <ul class="clean-list">
+            <li>High-volume multi-turn work</li>
+            <li>Needs CRM writes and a human gate</li>
+            <li>Pattern already proven in the demo</li>
+          </ul>
+        </div>
+        <div class="card accent-navy">
+          <h3>Where I say no</h3>
+          <ul class="clean-list">
+            <li>Model deciding credit or price</li>
+            <li>Writing the customer without checks</li>
+            <li>Any journey with no named data owner</li>
+          </ul>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="card accent-navy">
-          <h3>Where I say yes, no, or wait</h3>
-          <ul class="clean-list">
-            <li><strong>Yes:</strong> high-volume loan questions, plus ID intake that lands in CRM with a human gate</li>
-            <li><strong>No:</strong> the model deciding credit, price, or registration</li>
-            <li><strong>Wait:</strong> any journey whose data owner or consent is still unnamed</li>
-          </ul>
+      <div class="grid-3">
+        <div class="card accent-blue">
+          <h3>Day 1 questions</h3>
+          <p class="soft-note" style="margin:0;">Who owns loan answers? Who owns identity truth? Who may create the record?</p>
         </div>
         <div class="card accent-blue">
-          <h3>Day 1 with the Strategist</h3>
-          <ul class="clean-list">
-            <li>Room: advisors, the data owner, Legal</li>
-            <li>Output: freeze two journeys only</li>
-            <li>Loan questions · ID onboarding</li>
-          </ul>
+          <h3>With the Strategist</h3>
+          <p class="soft-note" style="margin:0;">Advisors · data owner · Legal — freeze two journeys only.</p>
+        </div>
+        <div class="card accent-green">
+          <h3>Transfer, not restart</h3>
+          <p class="soft-note" style="margin:0;">I already shipped the pattern. Salesforce is the system of record — not a new invention.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9 PART III TRANSFER -->
+  <!-- 9 PART III — DESIGN ON AGENTFORCE -->
   <section class="slide">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>Same Five Steps — Now on Agentforce</h2>
+        <h2>Same Five Steps — Agentforce Design</h2>
       </div>
       <span class="time-pill">10 Min · 2 of 4</span>
     </div>
     <div class="content-body">
       <div class="arch-flow">
         <div class="arch-node sf-highlight">
-          <div class="node-tag">1 · Talk</div>
-          <div class="node-title">Loan questions</div>
-          <div class="node-sub">Topic grounded in Data 360</div>
+          <div class="node-tag">1</div>
+          <div class="node-title">Loan Q&amp;A</div>
+          <div class="node-sub">Topic · Data 360</div>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-node">
-          <div class="node-tag">2 · Ask</div>
+          <div class="node-tag">2</div>
           <div class="node-title">Upload ID</div>
-          <div class="node-sub">Still a customer action</div>
+          <div class="node-sub">Customer action</div>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-node">
-          <div class="node-tag">3 · Call</div>
+          <div class="node-tag">3</div>
           <div class="node-title">Extract</div>
-          <div class="node-sub">Vision returns typed JSON</div>
+          <div class="node-sub">External Action · JSON</div>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-node highlight">
-          <div class="node-tag">4 · Decide</div>
+          <div class="node-tag">4</div>
           <div class="node-title">Verify</div>
-          <div class="node-sub">Flow or service. Model never writes</div>
+          <div class="node-sub">Flow / Apex / API</div>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-node sf-highlight">
-          <div class="node-tag">5 · Record</div>
+          <div class="node-tag">5</div>
           <div class="node-title">Register</div>
-          <div class="node-sub">CRM only if checks pass — else a Case</div>
+          <div class="node-sub">CRM or Case</div>
         </div>
       </div>
       <div class="grid-2">
         <div class="card accent-blue">
-          <h3>What moves into Salesforce</h3>
+          <h3>Inside Salesforce</h3>
           <ul class="clean-list">
-            <li>The conversation, and the customer it creates</li>
-            <li>Loan answers, grounded in one knowledge source</li>
-            <li>The handoff when a check fails</li>
+            <li>Agent · Topics · Trust Layer</li>
+            <li>Actions (Flow / Apex / External)</li>
+            <li>Data 360 grounding · Case handoff</li>
           </ul>
         </div>
         <div class="card accent-navy">
-          <h3>What stays a called service</h3>
+          <h3>Outside the agent</h3>
           <ul class="clean-list">
-            <li>ID image → structured fields. The agent does not invent them</li>
-            <li>Bank and Nordic verification</li>
-            <li>Any credit check — still deterministic, still unfinished on purpose</li>
+            <li>Heavy ID vision → typed JSON Action</li>
+            <li>Bank / Nordic checks → called services</li>
+            <li>Credit math → never the LLM</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 10 PART III CADENCE -->
-  <section class="slide">
-    <div class="slide-header">
-      <div>
-        <span class="eyebrow">Part III — My Approach</span>
-        <h2>Twelve Weeks to Ownership</h2>
-      </div>
-      <span class="time-pill">10 Min · 3 of 4</span>
-    </div>
-    <div class="content-body">
-      <div class="grid-4">
-        <div class="card accent-navy">
-          <div class="eyebrow">W1–2</div>
-          <h3>Discover</h3>
-          <ul class="clean-list">
-            <li>Lock the two journeys</li>
-            <li>Name the data owners</li>
-            <li>Mock the verify APIs</li>
-          </ul>
-        </div>
-        <div class="card accent-blue">
-          <div class="eyebrow">W3–6</div>
-          <h3>Build</h3>
-          <ul class="clean-list">
-            <li>Topics and Actions</li>
-            <li>Trust Layer and escalation</li>
-            <li>A demo every week</li>
-          </ul>
-        </div>
-        <div class="card accent-blue">
-          <div class="eyebrow">W7–9</div>
-          <h3>Prove</h3>
-          <ul class="clean-list">
-            <li>Golden-ID evals first</li>
-            <li>Advisors in shadow</li>
-            <li>No prompt churn without a failing case</li>
-          </ul>
-        </div>
-        <div class="card accent-green">
-          <div class="eyebrow">W10–12</div>
-          <h3>Handoff</h3>
-          <ul class="clean-list">
-            <li>Cost on those two journeys</li>
-            <li>Playbook the team can run</li>
-            <li>Phase-2 list, not scope creep</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
-        <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-navy);">
-          <strong>Done</strong> means lower cost on loan questions and onboarding, with no unsafe writes, and a team that runs it without me on site.
-          Platform depth happens in parallel with the Strategist — scope is frozen before I am an expert.
+      <div class="card" style="background:var(--sf-navy); color:#FFFFFF; border:none;">
+        <p style="margin:0; font-size:15px; line-height:1.4;">
+          Design rule stays the same: <strong style="color:#90D0FE;">the model talks — deterministic steps decide — CRM writes only if checks pass.</strong>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 11 PART III RISKS -->
+  <!-- 10 PART III — FAST DELIVERY -->
   <section class="slide">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>Three Ways This Engagement Fails</h2>
+        <h2>How I’d Deliver It — Weeks, Not Quarters</h2>
+      </div>
+      <span class="time-pill">10 Min · 3 of 4</span>
+    </div>
+    <div class="content-body">
+      <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
+        <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-navy);">
+          The template says ~12 weeks. With a proven pattern, I aim for <strong>~8 weeks to customer ownership</strong> — freeze scope early, demo weekly, hand off a playbook.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-navy">
+          <div class="eyebrow">W1–2</div>
+          <h3>Lock &amp; mock</h3>
+          <ul class="clean-list">
+            <li>Freeze loan Q&amp;A + ID onboarding</li>
+            <li>Name knowledge &amp; identity owners</li>
+            <li>Mock verify APIs · sandbox live</li>
+          </ul>
+        </div>
+        <div class="card accent-blue">
+          <div class="eyebrow">W3–5</div>
+          <h3>Build &amp; show</h3>
+          <ul class="clean-list">
+            <li>Topics · Actions · Trust Layer</li>
+            <li>Human escalation path</li>
+            <li>Demo every week with Strategist</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <div class="eyebrow">W6–8</div>
+          <h3>Prove &amp; hand off</h3>
+          <ul class="clean-list">
+            <li>Golden-ID evals</li>
+            <li>Advisor shadow pilot</li>
+            <li>Playbook · KPIs · phase-2 list</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-navy">
+          <h3>Done means</h3>
+          <p class="soft-note" style="margin:0;">Lower cost on those two journeys · no unsafe CRM writes · customer team runs it without me on site.</p>
+        </div>
+        <div class="card accent-blue">
+          <h3>What I refuse Week 1</h3>
+          <p class="soft-note" style="margin:0;">Scope creep into credit · unnamed data owners · prompt churn before a failing eval case.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 PART III — PERSONAL RAMP -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <span class="eyebrow">Part III — My Approach</span>
+        <h2>My First 90 Days Inside Salesforce</h2>
       </div>
       <span class="time-pill">10 Min · 4 of 4</span>
     </div>
     <div class="content-body">
-      <table class="clean-table">
-        <thead>
-          <tr>
-            <th>What I already saw</th>
-            <th>Why it burns the branch</th>
-            <th>Week-1 move</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Loan answers that disagree</strong></td>
-            <td>Customers stop trusting the cheaper channel</td>
-            <td>Name the knowledge owner before any Topic goes live</td>
-          </tr>
-          <tr>
-            <td><strong>Identity extract that looks finished</strong></td>
-            <td>A pretty JSON can still be the wrong person</td>
-            <td>Contract the fields. The agent does not improvise them</td>
-          </tr>
-          <tr>
-            <td><strong>Credit pulled into the chat</strong></td>
-            <td>A helpful agent becomes an ungoverned decision</td>
-            <td>Refuse it. That check stays deterministic, and out of scope</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
+        <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-navy);">
+          First ~45 days: <strong>platform depth + human rhythm</strong> with the Strategist.
+          Agentforce Champion &amp; Innovator are the entry path — then I build beside the team.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-navy">
+          <div class="eyebrow">Days 1–30</div>
+          <h3>Adapt &amp; certify</h3>
+          <ul class="clean-list">
+            <li>Champion + Innovator badges</li>
+            <li>Shadow a live deployment</li>
+            <li>Learn Builder ↔ Strategist ways of working</li>
+            <li>First Topic / Action in sandbox</li>
+          </ul>
+        </div>
+        <div class="card accent-blue">
+          <div class="eyebrow">Days 31–60</div>
+          <h3>Contribute</h3>
+          <ul class="clean-list">
+            <li>Pair on a customer workstream</li>
+            <li>Own a thin vertical (one Topic + Actions)</li>
+            <li>Weekly demos · human rooms with the customer</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <div class="eyebrow">Days 61–90</div>
+          <h3>Own &amp; multiply</h3>
+          <ul class="clean-list">
+            <li>Lead a delivery slice end-to-end</li>
+            <li>Codify a reusable pattern</li>
+            <li>Mentor · feed Product from the field</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="background:var(--sf-navy); color:#FFFFFF; border:none;">
+        <p style="margin:0; font-size:15px; line-height:1.4;">
+          <strong style="color:#90D0FE;">Human first:</strong>
+          listen in customer rooms, protect scope with the Strategist, and make the next Builder faster than I was on day one.
+        </p>
+      </div>
     </div>
   </section>
 
