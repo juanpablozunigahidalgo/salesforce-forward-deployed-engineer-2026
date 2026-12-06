@@ -589,25 +589,6 @@
     height: fit-content;
   }
 
-  .demo-panel-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 14px;
-    border-bottom: 1px solid #EAF5FE;
-  }
-
-  .demo-panel-head h3 {
-    margin: 0;
-    font-size: 14px;
-  }
-
-  .demo-panel-head .hint {
-    font-size: 11px;
-    color: var(--sf-muted);
-    font-weight: 600;
-  }
-
   .carousel {
     position: relative;
     height: 238px;
@@ -643,28 +624,33 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 10px;
+    padding: 0 12px;
     pointer-events: none;
     z-index: 2;
   }
 
   .carousel-btn {
     pointer-events: auto;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.45);
-    background: rgba(3, 45, 96, 0.72);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.55);
+    background: rgba(3, 45, 96, 0.88);
+    box-shadow: 0 4px 14px rgba(3, 45, 96, 0.35);
     color: #fff;
-    font-size: 18px;
+    font-size: 26px;
     font-weight: 700;
+    line-height: 1;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .carousel-btn:hover { background: var(--sf-blue); }
+  .carousel-btn:hover {
+    background: var(--sf-blue);
+    border-color: #FFFFFF;
+  }
 
   .carousel-dots {
     position: absolute;
@@ -1046,10 +1032,6 @@
     <div class="content-body" style="justify-content:center; align-items:center; gap:0;">
       <div class="demo-grid">
         <div class="demo-panel">
-          <div class="demo-panel-head">
-            <h3>Product screens</h3>
-            <span class="hint">Carousel · use ‹ ›</span>
-          </div>
           <div class="carousel" id="demoCarousel">
             <div class="carousel-track" id="carouselTrack">
               <img class="active" src="assets/demo/Image-1.jpg" alt="Demo screen 1">
@@ -1068,10 +1050,6 @@
         </div>
 
         <div class="demo-panel">
-          <div class="demo-panel-head">
-            <h3>Walkthrough video</h3>
-            <span class="hint">Google Drive</span>
-          </div>
           <div class="demo-video-wrap">
             <iframe
               src="https://drive.google.com/file/d/1ak3JoX5-HpjYj6q8udTHk0W4rvMZDyHx/preview"
