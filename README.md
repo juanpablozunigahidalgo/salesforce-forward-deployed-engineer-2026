@@ -1,19 +1,22 @@
-# Senior Forward Deployed Engineer — Stockholm (JR368804)
+# Senior Forward Deployed Engineer — Denmark (JR368805)
 
 **Candidate:** Juan Pablo Zúñiga Hidalgo  
+**Availability:** Copenhagen · Stockholm · Göteborg  
 **Interview:** ~60 min panel (3 interviewers)
 
 ## Share this link with Salesforce
 
-**Hub (start here):**  
+**Interview presentation (GitHub Pages):**  
 https://juanpablozunigahidalgo.github.io/salesforce-forward-deployed-engineer-2026/
+
+From the cover slide: **CV** · **Job description** · **Reference docs**
 
 | Link | What it is |
 |------|------------|
-| [Interview Deck](deck/salesforce-fde-interview-deck.html) | Role-named presentation (Parts I–IV + appendix) |
+| [Job Description](job-description.html) | Senior FDE — Denmark / Copenhagen (JR368805) |
+| [Official posting](https://www.salesforce.com/company/careers/jobs/JR368805/forward-deployed-engineer-denmark/) | Salesforce careers |
 | [CV PDF](source-materials/CV-JuanPabloZH.pdf) | Online curriculum vitae |
-| [Job Description](job-description.html) | Senior FDE — Sweden (JR368804) |
-| [FDE Interview Template](source-materials/Salesforce-FDE-Interview-Template.pdf) | Official Salesforce structure |
+| [FDE Interview Template](source-materials/Salesforce-FDE-Interview-Template.pdf) | Official interview structure |
 | [Onboarding Case PDF](source-materials/Intelligent-Onboarding-Verification-System.pdf) | Earlier project slides |
 
 ## Agenda
@@ -24,16 +27,15 @@ https://juanpablozunigahidalgo.github.io/salesforce-forward-deployed-engineer-20
 | II | 10 min + 10 Q&A | Production-shaped AI system (Danske/AWS MVP) |
 | III | 10 min + 10 Q&A | 3-month Agentforce engagement approach |
 | IV | 5 min | Why hire me |
-| Appendix | — | Share links, JD summary, CV |
 
 ## Repo layout
 
 ```
-index.html              ← Shareable hub (GitHub Pages home)
-job-description.html    ← Full JD for JR368804
-deck/                   ← Interview presentation
+index.html              ← Interview presentation (site home)
+job-description.html    ← Full JD for JR368805
 source-materials/       ← CV, SF template, project PDF
 prep/                   ← Speaker scripts
+deck/                   ← Redirect to index.html
 ```
 
 ## Open locally
@@ -52,10 +54,6 @@ prep/                   ← Speaker scripts
 - **Demo video:** https://drive.google.com/file/d/1ak3JoX5-HpjYj6q8udTHk0W4rvMZDyHx/view  
 
 **Honesty frame:** 2-week competitive architectural MVP (Nov 2025), production-shaped for Nordic banking / Danske context. OCR & registries mocked; path to Textract + MitID/BankID.
-
-## Design
-
-Visual language follows Salesforce interview template cues: navy `#032D60`, Salesforce blue `#0176D3`, cloud grey background, clean cards, and a distinct amber accent only for the AWS case-study section.
 
 ## Notes
 
