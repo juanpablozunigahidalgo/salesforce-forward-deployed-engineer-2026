@@ -406,8 +406,10 @@
   .resource-rail {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
+    min-height: 0;
+    height: 100%;
   }
 
   a.resource-chip {
@@ -493,11 +495,6 @@
     margin-top: auto;
     padding-top: 28px;
     padding-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    flex-wrap: wrap;
   }
 
   .cover-identity .name {
@@ -513,19 +510,22 @@
     opacity: 0.95;
   }
 
-  .cover-identity .links {
+  .cover-links {
+    margin-top: auto;
+    padding-top: 20px;
+    padding-bottom: 8px;
     font-size: 12px;
     color: #90D0FE;
-    text-align: right;
+    text-align: left;
     line-height: 1.55;
   }
 
-  .cover-identity .links a {
+  .cover-links a {
     color: #90D0FE;
     text-decoration: none;
   }
 
-  .cover-identity .links a:hover { text-decoration: underline; }
+  .cover-links a:hover { text-decoration: underline; }
 
   .slide.hero-dark.cover-slide {
     justify-content: flex-start;
@@ -607,16 +607,8 @@
         </div>
 
         <div class="cover-identity">
-          <div>
-            <div class="name">Juan Pablo Zúñiga Hidalgo</div>
-            <div class="meta">AI Solutions Architect &amp; Full-Stack Builder · Copenhagen · Stockholm · Göteborg</div>
-          </div>
-          <div class="links">
-            <a href="https://zunigajp.com/" target="_blank" rel="noopener">zunigajp.com</a>
-            ·
-            <a href="https://github.com/juanpablozunigahidalgo" target="_blank" rel="noopener">GitHub</a><br>
-            juanpablo.zunigah@gmail.com · +46 72 997 1641
-          </div>
+          <div class="name">Juan Pablo Zúñiga Hidalgo</div>
+          <div class="meta">AI Solutions Architect &amp; Full-Stack Builder · Copenhagen · Stockholm · Göteborg</div>
         </div>
       </div>
 
@@ -636,6 +628,12 @@
           <div class="chip-title">Reference Pack</div>
           <div class="chip-sub">SF template · case PDF</div>
         </a>
+        <div class="cover-links">
+          <a href="https://zunigajp.com/" target="_blank" rel="noopener">zunigajp.com</a>
+          ·
+          <a href="https://github.com/juanpablozunigahidalgo" target="_blank" rel="noopener">GitHub</a><br>
+          juanpablo.zunigah@gmail.com · +46 72 997 1641
+        </div>
       </aside>
     </div>
   </section>
