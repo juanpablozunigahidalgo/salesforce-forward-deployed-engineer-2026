@@ -457,14 +457,15 @@
   .avatar-circle {
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 12%;
     flex-shrink: 0;
     display: block;
   }
 
   .avatar-circle.avatar-whoami {
-    width: 148px;
-    height: 148px;
+    width: 176px;
+    height: 176px;
+    /* Pull crop up so the face sits in the circle, not the neck */
+    object-position: center 8%;
     border: 3px solid #0176D3;
     box-shadow: 0 8px 24px rgba(3, 45, 96, 0.14);
   }
@@ -472,8 +473,8 @@
   .whoami-hero {
     display: flex;
     align-items: center;
-    gap: 22px;
-    margin-bottom: 4px;
+    gap: 24px;
+    margin-bottom: 6px;
   }
 </style>
 </head>
@@ -561,7 +562,7 @@
     </div>
     <div class="content-body">
       <div class="whoami-hero">
-        <img class="avatar-circle avatar-whoami" src="assets/juan-pablo-portrait.jpg" alt="Juan Pablo Zúñiga Hidalgo" width="148" height="148">
+        <img class="avatar-circle avatar-whoami" src="assets/juan-pablo-portrait.jpg?v=2" alt="Juan Pablo Zúñiga Hidalgo" width="176" height="176">
         <div>
           <p class="one-liner" style="margin:0;">Can-do mindset</p>
           <p class="soft-note" style="margin-top:8px; max-width:42ch;">Juan Pablo Zúñiga Hidalgo · AI Solutions Architect &amp; Full-Stack Builder</p>
