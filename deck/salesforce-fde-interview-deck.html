@@ -3,35 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salesforce Senior FDE Interview — Juan Pablo Zúñiga Hidalgo</title>
+<title>Senior Forward Deployed Engineer — Stockholm | Juan Pablo Zúñiga Hidalgo</title>
 <style>
   :root {
     --sf-navy: #032D60;
     --sf-blue: #0176D3;
-    --sf-light-blue: #EBF5FF;
-    --sf-teal: #00A1E0;
-    --sf-green: #04844B;
-    --sf-bg: #F8FAFC;
+    --sf-light-blue: #EBF5FE;
+    --sf-cloud: #F3F3F3;
+    --sf-green: #2E844A;
     --sf-card: #FFFFFF;
-    --sf-border: #E2E8F0;
-    --sf-text: #1E293B;
-    --sf-muted: #475569;
-
-    /* AWS / Experimentar Sub-theme (Influenced by Salesforce cleanliness, distinct identity) */
+    --sf-border: #DDDBDA;
+    --sf-text: #181818;
+    --sf-muted: #444444;
     --aws-dark: #161E2D;
     --aws-amber: #FF9900;
     --aws-amber-soft: #FFF7ED;
     --aws-slate: #232F3E;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Salesforce Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     background-color: #0F172A;
     color: var(--sf-text);
     overflow: hidden;
@@ -55,33 +48,29 @@
     display: none;
     width: 100%;
     height: 100%;
-    background: var(--sf-bg);
-    padding: 44px 64px 72px 64px;
+    background: var(--sf-cloud);
+    padding: 40px 56px 68px;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    animation: fadeIn 0.25s ease-out;
+    animation: fadeIn 0.22s ease-out;
   }
 
-  .slide.active {
-    display: flex;
-  }
+  .slide.active { display: flex; }
 
   @keyframes fadeIn {
-    from { opacity: 0.7; transform: translateY(4px); }
+    from { opacity: 0.75; transform: translateY(3px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Cover & Closing Slides */
   .slide.hero-dark {
     background: linear-gradient(135deg, #032D60 0%, #014486 65%, #0176D3 100%);
     color: #FFFFFF;
   }
 
-  /* AWS Project Sub-theme Styling (Influenced by SF grid, distinct dark-slate header/accents) */
   .slide.aws-theme {
-    background: #F4F6F9;
-    border-top: 6px solid var(--aws-amber);
+    background: #F7F8FA;
+    border-top: 5px solid var(--aws-amber);
   }
 
   .slide-header {
@@ -89,13 +78,11 @@
     justify-content: space-between;
     align-items: flex-start;
     border-bottom: 1px solid var(--sf-border);
-    padding-bottom: 16px;
-    margin-bottom: 22px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
   }
 
-  .slide.aws-theme .slide-header {
-    border-bottom: 1px solid #CBD5E1;
-  }
+  .slide.aws-theme .slide-header { border-bottom-color: #D8DEE6; }
 
   .eyebrow {
     font-size: 12px;
@@ -114,47 +101,40 @@
     border-radius: 4px;
   }
 
-  .slide.hero-dark .eyebrow {
-    color: #90D0FE;
-  }
+  .slide.hero-dark .eyebrow { color: #90D0FE; }
 
   h1 {
-    font-size: 46px;
-    font-weight: 800;
+    font-size: 42px;
+    font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.02em;
   }
 
   h2 {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 700;
     color: var(--sf-navy);
     line-height: 1.2;
-    letter-spacing: -0.015em;
   }
 
-  .slide.aws-theme h2 {
-    color: var(--aws-dark);
-  }
+  .slide.aws-theme h2 { color: var(--aws-dark); }
 
   h3 {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--sf-navy);
     margin-bottom: 8px;
   }
 
-  .slide.aws-theme h3 {
-    color: var(--aws-slate);
-  }
+  .slide.aws-theme h3 { color: var(--aws-slate); }
 
   .time-pill {
     background: var(--sf-light-blue);
     color: var(--sf-blue);
     font-weight: 700;
-    font-size: 13px;
-    padding: 6px 14px;
-    border-radius: 20px;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
     white-space: nowrap;
     border: 1px solid #BFDBFE;
   }
@@ -162,7 +142,7 @@
   .slide.aws-theme .time-pill {
     background: var(--aws-amber-soft);
     color: #B45309;
-    border: 1px solid #FDE68A;
+    border-color: #FDE68A;
   }
 
   .content-body {
@@ -170,72 +150,44 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 18px;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
   }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
   .card {
     background: var(--sf-card);
     border: 1px solid var(--sf-border);
-    border-radius: 12px;
-    padding: 20px 22px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border-radius: 8px;
+    padding: 18px 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   }
 
-  .card.accent-blue {
-    border-left: 4px solid var(--sf-blue);
-  }
-
-  .card.accent-navy {
-    border-left: 4px solid var(--sf-navy);
-  }
-
-  .card.accent-green {
-    border-left: 4px solid var(--sf-green);
-  }
-
-  .card.accent-amber {
-    border-left: 4px solid var(--aws-amber);
-  }
+  .card.accent-blue { border-left: 4px solid var(--sf-blue); }
+  .card.accent-navy { border-left: 4px solid var(--sf-navy); }
+  .card.accent-green { border-left: 4px solid var(--sf-green); }
+  .card.accent-amber { border-left: 4px solid var(--aws-amber); }
 
   .card.dark-slate {
     background: var(--aws-slate);
     color: #F8FAFC;
     border: none;
   }
-
-  .card.dark-slate h3 {
-    color: var(--aws-amber);
-  }
+  .card.dark-slate h3 { color: var(--aws-amber); }
 
   ul.clean-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
   }
 
   ul.clean-list li {
     font-size: 15px;
-    line-height: 1.45;
-    padding-left: 18px;
+    line-height: 1.4;
+    padding-left: 16px;
     position: relative;
     color: var(--sf-text);
   }
@@ -248,56 +200,33 @@
     font-weight: 700;
   }
 
-  .slide.aws-theme ul.clean-list li::before {
-    color: #D97706;
-  }
-
-  .card.dark-slate ul.clean-list li {
-    color: #E2E8F0;
-  }
-
-  .metric-box {
-    text-align: left;
-  }
+  .slide.aws-theme ul.clean-list li::before { color: #D97706; }
+  .card.dark-slate ul.clean-list li { color: #E2E8F0; }
 
   .metric-val {
-    font-size: 32px;
+    font-size: 22px;
     font-weight: 800;
     color: var(--sf-blue);
-    line-height: 1.1;
+    line-height: 1.15;
     margin-bottom: 4px;
   }
+  .slide.aws-theme .metric-val { color: #D97706; }
+  .metric-label { font-size: 13px; font-weight: 600; color: var(--sf-muted); }
 
-  .slide.aws-theme .metric-val {
-    color: #D97706;
-  }
-
-  .metric-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--sf-muted);
-  }
-
-  /* Architecture Flow Diagram */
   .arch-flow {
     display: flex;
     align-items: stretch;
     justify-content: space-between;
-    gap: 10px;
-    margin: 8px 0;
+    gap: 8px;
   }
 
   .arch-node {
     flex: 1;
     background: #FFFFFF;
     border: 1.5px solid #CBD5E1;
-    border-radius: 10px;
-    padding: 14px 12px;
+    border-radius: 8px;
+    padding: 12px 10px;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
   }
 
   .arch-node.highlight {
@@ -309,7 +238,7 @@
   .arch-node.sf-highlight {
     background: var(--sf-navy);
     color: #FFFFFF;
-    border-color: var(--sf-teal);
+    border-color: #7DD3FC;
   }
 
   .arch-node .node-tag {
@@ -321,36 +250,22 @@
     margin-bottom: 4px;
   }
 
-  .arch-node.sf-highlight .node-tag {
-    color: #7DD3FC;
-  }
-
-  .arch-node .node-title {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .arch-node .node-sub {
-    font-size: 12px;
-    opacity: 0.85;
-    line-height: 1.3;
-  }
-
+  .arch-node.sf-highlight .node-tag { color: #7DD3FC; }
+  .arch-node .node-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .arch-node .node-sub { font-size: 11px; opacity: 0.85; line-height: 1.3; }
   .arch-arrow {
     display: flex;
     align-items: center;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     color: #64748B;
   }
 
-  /* Table Styling */
   table.clean-table {
     width: 100%;
     border-collapse: collapse;
     background: #FFFFFF;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
     border: 1px solid var(--sf-border);
     font-size: 14px;
@@ -360,31 +275,39 @@
     background: var(--sf-navy);
     color: #FFFFFF;
     text-align: left;
-    padding: 11px 14px;
+    padding: 10px 12px;
     font-weight: 600;
   }
 
-  .slide.aws-theme table.clean-table th {
-    background: var(--aws-slate);
-  }
+  .slide.aws-theme table.clean-table th { background: var(--aws-slate); }
 
   table.clean-table td {
-    padding: 10px 14px;
+    padding: 9px 12px;
     border-bottom: 1px solid var(--sf-border);
     vertical-align: top;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
-  table.clean-table tr:last-child td {
-    border-bottom: none;
+  table.clean-table tr:last-child td { border-bottom: none; }
+
+  .one-liner {
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--sf-navy);
+    font-weight: 600;
   }
 
-  /* Bottom Bar */
+  .slide.aws-theme .one-liner { color: var(--aws-dark); }
+
+  .soft-note {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--sf-muted);
+  }
+
   .controls-bar {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     height: 48px;
     background: #0F172A;
     color: #CBD5E1;
@@ -397,11 +320,7 @@
     z-index: 100;
   }
 
-  .nav-buttons {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
+  .nav-buttons { display: flex; gap: 10px; align-items: center; }
 
   button.nav-btn {
     background: #1E293B;
@@ -413,16 +332,11 @@
     font-size: 12px;
     font-weight: 600;
   }
-
-  button.nav-btn:hover {
-    background: var(--sf-blue);
-    border-color: var(--sf-blue);
-  }
+  button.nav-btn:hover { background: var(--sf-blue); border-color: var(--sf-blue); }
 
   .progress-track {
     position: fixed;
-    bottom: 48px;
-    left: 0;
+    bottom: 48px; left: 0;
     height: 3px;
     background: var(--sf-blue);
     transition: width 0.25s ease;
@@ -440,23 +354,12 @@
     margin-right: 6px;
     margin-bottom: 6px;
   }
+  .badge-pill.green { background: #DCFCE7; color: #166534; }
 
-  .badge-pill.amber {
-    background: #FEF3C7;
-    color: #92400E;
-  }
-
-  .badge-pill.green {
-    background: #DCFCE7;
-    color: #166534;
-  }
-
-  /* Speaker Notes Overlay */
   .notes-drawer {
     display: none;
     position: fixed;
-    bottom: 52px;
-    right: 24px;
+    bottom: 52px; right: 24px;
     width: 440px;
     max-height: 240px;
     overflow-y: auto;
@@ -468,13 +371,8 @@
     font-size: 13px;
     line-height: 1.5;
     z-index: 200;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
   }
-
-  .notes-drawer.open {
-    display: block;
-  }
-
+  .notes-drawer.open { display: block; }
   .notes-drawer h4 {
     color: #38BDF8;
     font-size: 12px;
@@ -482,675 +380,688 @@
     letter-spacing: 0.06em;
     margin-bottom: 6px;
   }
+
+  a.inline-link {
+    color: var(--sf-blue);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a.inline-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 
 <div class="deck-container">
 
-  <!-- SLIDE 1: COVER -->
-  <section class="slide hero-dark active" data-notes="Welcome the panel (3 interviewers). Frame the 60-minute session clearly: 5m intro, 10m production AI build + 10m Q&A, 10m 3-month Agentforce engagement approach + 10m Q&A, and 5m closing. Keep energy calm, confident, and executive.">
+  <!-- 1 COVER -->
+  <section class="slide hero-dark active" data-notes="Welcome the panel. Name the role clearly. Frame 60 minutes: 5 intro · 10+10 what I built · 10+10 Agentforce approach · 5 close.">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span class="eyebrow" style="font-size:14px;">Salesforce | Forward Deployed Engineer — Stockholm</span>
+      <span class="eyebrow" style="font-size:13px;">Salesforce · JR368804</span>
       <span style="font-size:13px; color:#BAE6FD; font-weight:600;">60-Minute Panel Interview</span>
     </div>
-    <div style="max-width: 860px;">
-      <h1>Designing &amp; Shipping Enterprise Agentic Systems</h1>
-      <p style="font-size: 21px; color: #E0F2FE; margin-top: 18px; line-height: 1.45;">
-        Bridging Business Outcomes, Multi-Agent Architecture &amp; Fast Enterprise Delivery
+    <div style="max-width: 900px;">
+      <div style="font-size:15px; color:#90D0FE; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px;">
+        Senior Forward Deployed Engineer — Stockholm
+      </div>
+      <h1>Interview Presentation</h1>
+      <p style="font-size: 20px; color: #E0F2FE; margin-top: 16px; line-height: 1.45; max-width: 34ch;">
+        Technical Builder for enterprise agentic AI — from customer problem to production.
       </p>
-      <div style="margin-top: 34px; display:flex; gap: 16px; flex-wrap:wrap;">
-        <div style="background: rgba(255,255,255,0.12); padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
-          <div style="font-size:12px; color:#90D0FE; text-transform:uppercase; font-weight:700;">Part I (5m)</div>
-          <div style="font-size:15px; font-weight:600;">Who I Am &amp; Edge</div>
+      <div style="margin-top: 30px; display:flex; gap: 12px; flex-wrap:wrap;">
+        <div style="background: rgba(255,255,255,0.12); padding: 11px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+          <div style="font-size:11px; color:#90D0FE; text-transform:uppercase; font-weight:700;">Part I · 5m</div>
+          <div style="font-size:14px; font-weight:600;">Who I Am</div>
         </div>
-        <div style="background: rgba(255,255,255,0.12); padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
-          <div style="font-size:12px; color:#FCD34D; text-transform:uppercase; font-weight:700;">Part II (10m + 10m Q&amp;A)</div>
-          <div style="font-size:15px; font-weight:600;">What I Built (Nordic Onboarding Agent)</div>
+        <div style="background: rgba(255,255,255,0.12); padding: 11px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+          <div style="font-size:11px; color:#FCD34D; text-transform:uppercase; font-weight:700;">Part II · 10 + 10</div>
+          <div style="font-size:14px; font-weight:600;">What I Built</div>
         </div>
-        <div style="background: rgba(255,255,255,0.12); padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
-          <div style="font-size:12px; color:#90D0FE; text-transform:uppercase; font-weight:700;">Part III (10m + 10m Q&amp;A)</div>
-          <div style="font-size:15px; font-weight:600;">3-Month Agentforce Approach</div>
+        <div style="background: rgba(255,255,255,0.12); padding: 11px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+          <div style="font-size:11px; color:#90D0FE; text-transform:uppercase; font-weight:700;">Part III · 10 + 10</div>
+          <div style="font-size:14px; font-weight:600;">Agentforce Approach</div>
         </div>
-        <div style="background: rgba(255,255,255,0.12); padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
-          <div style="font-size:12px; color:#6EE7B7; text-transform:uppercase; font-weight:700;">Part IV (5m)</div>
-          <div style="font-size:15px; font-weight:600;">Why Hire Juan Pablo</div>
+        <div style="background: rgba(255,255,255,0.12); padding: 11px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+          <div style="font-size:11px; color:#6EE7B7; text-transform:uppercase; font-weight:700;">Part IV · 5m</div>
+          <div style="font-size:14px; font-weight:600;">Why Hire Me</div>
         </div>
       </div>
     </div>
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; gap:16px; flex-wrap:wrap;">
       <div>
-        <div style="font-size: 20px; font-weight: 700;">Juan Pablo Zúñiga Hidalgo</div>
-        <div style="font-size: 14px; color: #BAE6FD;">AI Solutions Architect &amp; Full-Stack Builder | Göteborg, Sweden</div>
+        <div style="font-size: 19px; font-weight: 700;">Juan Pablo Zúñiga Hidalgo</div>
+        <div style="font-size: 13px; color: #BAE6FD;">AI Solutions Architect &amp; Full-Stack Builder · Göteborg, Sweden</div>
       </div>
-      <div style="font-size: 13px; color: #BAE6FD;">juanpablo.zunigah@gmail.com | github.com/juanpablozunigahidalgo</div>
+      <div style="font-size: 13px; color: #BAE6FD; text-align:right;">
+        Hub · CV · JD on GitHub Pages<br>
+        juanpablo.zunigah@gmail.com
+      </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: PART I - WHO AM I (1/2) -->
-  <section class="slide" data-notes="Part I 0:00–2:30. EN: Not a CV dump — three signals only: business+code DNA, shipped enterprise GenAI, FDE ownership mindset. ES: Di ‘hablo boardroom y codebase’ y pasa rápido a Oracle/Experimentar.">
+  <!-- 2 PART I -->
+  <section class="slide" data-notes="Part I ~2:30. Three signals only: business+code DNA, shipped enterprise GenAI, FDE ownership. Do not dump the CV.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part I — Introduction</span>
-        <h2>Who Am I? Builder Who Speaks Business &amp; Ships Code</h2>
+        <h2>Who Am I?</h2>
       </div>
-      <span class="time-pill">5 Min · 1 of 2 · ~2:30</span>
+      <span class="time-pill">5 Min · 1 of 2</span>
     </div>
     <div class="content-body">
+      <p class="one-liner">I speak boardroom and codebase — and I ship.</p>
       <div class="grid-3">
         <div class="card accent-navy">
-          <div class="metric-val" style="font-size:22px;">Dual MSc DNA</div>
-          <div class="metric-label" style="margin-bottom:10px;">Unit economics before code</div>
+          <h3>Dual MSc DNA</h3>
           <ul class="clean-list">
-            <li><strong>MSc Management &amp; Economics of Innovation</strong> — Chalmers (Gothenburg).</li>
-            <li><strong>MSc &amp; BSc Mechanical Engineering</strong> — UTFSM.</li>
-            <li>I frame ROI, risk, and scope <em>before</em> choosing a model or platform.</li>
+            <li>Management &amp; Economics of Innovation — Chalmers</li>
+            <li>Mechanical Engineering — UTFSM</li>
+            <li>ROI and risk before model or platform</li>
           </ul>
         </div>
         <div class="card accent-blue">
-          <div class="metric-val" style="font-size:22px;">Enterprise GenAI</div>
-          <div class="metric-label" style="margin-bottom:10px;">Architecture → live systems</div>
+          <h3>Enterprise GenAI</h3>
           <ul class="clean-list">
-            <li><strong>Experimentar.eu:</strong> Serverless multi-agent systems (AWS Bedrock), LLMOps (MLflow), forecasting.</li>
-            <li><strong>Oracle EU GenAI Specialist:</strong> RAG agents, Document/Vision AI, legacy integration for enterprise clients.</li>
+            <li>Experimentar.eu — serverless multi-agent systems</li>
+            <li>Oracle EU GenAI — RAG, Document/Vision AI</li>
+            <li>Python · TypeScript · React · Java · SQL</li>
           </ul>
         </div>
         <div class="card accent-green">
-          <div class="metric-val" style="font-size:22px;">FDE Ownership</div>
-          <div class="metric-label" style="margin-bottom:10px;">Outcomes under pressure</div>
+          <h3>Ownership mindset</h3>
           <ul class="clean-list">
-            <li><strong>$20M+ impact</strong> in industrial/financial modeling; R&amp;D finance automation at <strong>Volvo Trucks</strong>.</li>
-            <li>Builder stack: <strong>Python, TypeScript, React, Java, SQL</strong> + AI-native tooling (Cursor, Claude).</li>
+            <li>$20M+ impact in industrial / financial modeling</li>
+            <li>R&amp;D finance automation — Volvo Trucks</li>
+            <li>AI-native workflow: Cursor · Claude</li>
           </ul>
         </div>
       </div>
-      <div class="card" style="background: var(--sf-light-blue); border-color: #BFDBFE;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
-          <div>
-            <strong style="color:var(--sf-navy); font-size:15px;">Nordic readiness:</strong>
-            <span style="font-size:14px;"> Göteborg-based · Stockholm &amp; ~25% travel ready · <strong>EN / ES / Professional SV</strong> · IT conversational</span>
-          </div>
-          <div>
-            <span class="badge-pill">AWS Certified</span>
-            <span class="badge-pill">OCI Architect + GenAI</span>
-            <span class="badge-pill green">Agentforce Trailhead · Champion &amp; Innovator in progress</span>
-          </div>
+      <div class="card" style="background: var(--sf-light-blue); border-color:#BFDBFE;">
+        <strong style="color:var(--sf-navy);">Nordic ready:</strong>
+        Göteborg-based · Stockholm &amp; ~25% travel · EN / ES / professional SV
+        <div style="margin-top:8px;">
+          <span class="badge-pill">AWS Certified</span>
+          <span class="badge-pill">OCI Architect + GenAI</span>
+          <span class="badge-pill green">Agentforce Trailhead in progress</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: PART I - RELEVANT EXPERIENCE & FDE FIT (2/2) -->
-  <section class="slide" data-notes="Part I 2:30–5:00. EN: Walk table top→bottom once. Punchline: I already operate as Technical Builder next to a Strategist. Close with badge commitment. ES: Una frase por fila; no leas la tabla entera.">
+  <!-- 3 PART I FIT -->
+  <section class="slide" data-notes="Part I close. Walk table once. Punchline: I already operate as Technical Builder next to a Strategist.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part I — Mapped to Senior FDE</span>
-        <h2>How I Fit the Technical Builder Mandate</h2>
+        <h2>How I Fit the Technical Builder Role</h2>
       </div>
-      <span class="time-pill">5 Min · 2 of 2 · ~2:30</span>
+      <span class="time-pill">5 Min · 2 of 2</span>
     </div>
     <div class="content-body">
       <table class="clean-table">
         <thead>
           <tr>
-            <th style="width:24%;">Senior FDE Pillar</th>
-            <th style="width:40%;">Evidence From My Field Work</th>
-            <th style="width:36%;">Value to Salesforce Customers</th>
+            <th style="width:28%;">Senior FDE pillar</th>
+            <th style="width:36%;">Evidence</th>
+            <th style="width:36%;">Customer value</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>End-to-end technical ownership</strong></td>
-            <td>Serverless multi-agent systems (Bedrock → Orchestrator → actions → data) + Oracle EU RAG/Vision pipelines.</td>
-            <td>Own architecture → production handoff with deterministic guardrails — not slideware.</td>
+            <td><strong>End-to-end ownership</strong></td>
+            <td>Multi-agent systems: reason → actions → data</td>
+            <td>Architecture to handoff — not slideware</td>
           </tr>
           <tr>
-            <td><strong>Partner with Deployment Strategist</strong></td>
-            <td>Translate P&amp;L / ops bottlenecks (Volvo, Antler, Oracle clients) into scoped MVPs executives can fund.</td>
-            <td>Co-own outcomes: KPI → working demo in days, with clear YES/NO on Agentforce fit.</td>
+            <td><strong>Partner with Strategist</strong></td>
+            <td>Translate P&amp;L bottlenecks into fundable MVPs</td>
+            <td>KPI → working demo with clear YES/NO</td>
           </tr>
           <tr>
-            <td><strong>Data lifecycle &amp; integrations</strong></td>
-            <td>SQL/NoSQL modeling, REST orchestration, ERP/SAP + Azure/AWS/OCI pipelines.</td>
-            <td>Faster Data 360 grounding, Snowflake/Databricks federation, external Actions.</td>
+            <td><strong>Data &amp; integrations</strong></td>
+            <td>SQL/NoSQL, REST, ERP/SAP, multi-cloud</td>
+            <td>Faster Data 360 grounding &amp; Actions</td>
           </tr>
           <tr>
-            <td><strong>Ramp speed + force multiply</strong></td>
-            <td>7 cloud/AI certs (AWS/OCI); reference architectures; mentoring via pair/review.</td>
-            <td>Fast Agentforce ramp (Champion &amp; Innovator in progress) + reusable playbooks for the team.</td>
+            <td><strong>Force multiply</strong></td>
+            <td>Playbooks, mentoring, certs + AI tooling</td>
+            <td>Reusable patterns for the Builder team</td>
           </tr>
         </tbody>
       </table>
-      <div class="card" style="background:#F0FDF4; border-color:#BBF7D0; margin-top:4px; font-size:14px;">
-        <strong style="color:#166534;">Pre-interview checklist:</strong> Finish <strong>Agentforce Champion</strong> + <strong>Agentforce Innovator</strong> badges (Salesforce guidance). Status: Trailhead active — complete before Monday if possible.
-      </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: PART II — PROBLEM + HOW I ARRIVED -->
-  <section class="slide aws-theme" data-notes="Part II 0:00–2:00. EN: Start with honesty — 2-week competitive MVP for GenAI Lead role, production-shaped for Danske/Nordic banking. Then org relevance (Forward ’28 + AWS 2024). Stakeholders by ROLE not fake names. How I arrived: days of friction → chatbot fails → agent + deterministic tools. ES: Empieza por negocio y honestidad del MVP; no digas engagement real en Danske.">
+  <!-- 4 PART II PROBLEM — BUSINESS FIRST -->
+  <section class="slide aws-theme" data-notes="Part II 0–2:30. BUSINESS FIRST. Competition to automate bank credit answers + onboarding via ID. Reduce human load. Honesty: 2-week MVP, not onsite Danske engagement. AWS strategy because bank partnership.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part II — Production-Shaped AI Case Study (AWS + GenAI)</span>
-        <h2>1. The Problem — And How I Arrived at It</h2>
+        <span class="eyebrow">Part II — What I Built</span>
+        <h2>1. The Bank Problem — In Plain Language</h2>
       </div>
-      <span class="time-pill">10 Min · 1 of 5 · ~2:00</span>
+      <span class="time-pill">10 Min · 1 of 4</span>
     </div>
     <div class="content-body">
-      <div class="card" style="background:#FFFBEB; border-color:#FDE68A; margin-bottom:4px;">
-        <strong style="color:#92400E;">Engagement honesty:</strong>
-        <span style="font-size:14px;"> 2-week <em>competitive architectural MVP</em> (Nov 2025) for a GenAI Lead Developer selection — contextualized for Danske Bank / Nordic KYC onboarding. Not an onsite bank engagement. Designed day-1 to scale onto AWS hyperscale + compliance patterns.</span>
+      <div class="card" style="background:#FFFBEB; border-color:#FDE68A;">
+        <strong style="color:#92400E;">Context:</strong>
+        <span class="soft-note"> 2-week competitive GenAI MVP (Nov 2025) for a Lead Developer selection — shaped for Danske / Nordic banking under their AWS cloud strategy. Not a live bank engagement.</span>
       </div>
+
+      <p class="one-liner">The bank needed fewer people answering the same credit questions — and a safer way to let new customers join.</p>
+
       <div class="grid-2">
         <div class="card accent-amber">
-          <h3>Why the Organization Cares</h3>
+          <h3>Need 1 — Credit answers at scale</h3>
           <ul class="clean-list">
-            <li><strong>Strategic fit:</strong> Aligns with Danske’s <em>Forward ’28</em> efficiency agenda and the multi-year <strong>AWS cloud partnership</strong> (announced Mar 2024).</li>
-            <li><strong>Business pain:</strong> Digital onboarding + credit intake still friction-heavy — static forms, manual KYC review, multi-day drop-off. [ASSUMPTION — industry pattern; no internal bank KPI claimed]</li>
-            <li><strong>End users:</strong> Nordic retail / credit applicants (DK, SE, NO, FI) who expect minutes, not days.</li>
-            <li><strong>Stakeholders I designed for (roles):</strong>
-              <br>• Digital Product — convert applicants, cut abandonment
-              <br>• Compliance / Risk — KYC, AML, GDPR audit trail
-              <br>• Cloud / Platform — serverless, least-privilege AWS</li>
+            <li>Consumer loans &amp; mortgages generate repetitive questions</li>
+            <li>Humans burned hours on the same answers</li>
+            <li>Goal: a guided agent customers can ask anytime</li>
           </ul>
         </div>
-        <div class="card dark-slate">
-          <h3>How I Got to the Solution</h3>
+        <div class="card accent-amber">
+          <h3>Need 2 — Join the bank with an ID card</h3>
           <ul class="clean-list">
-            <li><strong>1. Frame the bottleneck:</strong> Identity proofing + registration is the gated step before any loan conversation creates value.</li>
-            <li><strong>2. Rule out naïve chatbots:</strong> Unconstrained LLMs invent policy and cannot safely write identity or customer records.</li>
-            <li><strong>3. Design mandate:</strong> Conversational guidance <em>plus</em> deterministic, IAM-scoped tool actions with explicit consent gates.</li>
-            <li><strong>4. Build shape:</strong> Solo builder → production-shaped serverless multi-agent MVP with mocked OCR/registries, live on CloudFront.</li>
+            <li>Upload ID → extract identity data</li>
+            <li>Check: already a Danske customer?</li>
+            <li>Check: exists / legal in Nordic ID systems?</li>
+            <li>Ideal next step (not finished): financial responsibility signal</li>
           </ul>
         </div>
       </div>
+
       <div class="grid-3">
-        <div class="card metric-box">
-          <div class="metric-val" style="font-size:26px;">Minutes vs Days</div>
-          <div class="metric-label">Target KYC / onboarding turnaround</div>
+        <div class="card">
+          <div class="metric-val">2 weeks</div>
+          <div class="metric-label">Freedom to pick the stack · AWS mandate</div>
         </div>
-        <div class="card metric-box">
-          <div class="metric-val" style="font-size:26px;">Mock → Real Path</div>
-          <div class="metric-label">OCR &amp; registries mocked; Textract + eID next</div>
+        <div class="card">
+          <div class="metric-val">Two jobs</div>
+          <div class="metric-label">Answer credit questions · Register safely</div>
         </div>
-        <div class="card metric-box">
-          <div class="metric-val" style="font-size:26px;">14 Days</div>
-          <div class="metric-label">Problem frame → live CloudFront demo</div>
+        <div class="card">
+          <div class="metric-val">Business outcome</div>
+          <div class="metric-label">Cut manual load · Convert applicants faster</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5: PART II — ARCHITECTURE + MULTI-AGENT ORCHESTRATION -->
-  <section class="slide aws-theme" data-notes="Part II 2:00–4:00. EN: Walk L→R once. Bedrock = talk/reason; Orchestrator = control plane; Child Lambdas = sub-agent actions. Business why: least privilege + audit. Say mocks out loud. ES: Di ‘el LLM no escribe a DynamoDB’ — es la frase clave para compliance.">
+  <!-- 5 PART II WHAT I SHIPPED -->
+  <section class="slide aws-theme" data-notes="Part II 2:30–5:00. Tell the story as a commercial journey: chat → ID → extract → verify bank + Nordic → register. LLM talks; deterministic tools decide. Mocks honest.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part II — Technical → Business Architecture</span>
-        <h2>2. Multi-Agent Design That Business Can Trust</h2>
+        <span class="eyebrow">Part II — Solution Journey</span>
+        <h2>2. What the Agent Actually Does</h2>
       </div>
-      <span class="time-pill">10 Min · 2 of 5 · ~2:00</span>
+      <span class="time-pill">10 Min · 2 of 4</span>
     </div>
     <div class="content-body">
       <div class="arch-flow">
         <div class="arch-node">
-          <div class="node-tag">Channel</div>
-          <div class="node-title">React + CloudFront</div>
-          <div class="node-sub">Edge UI · GDPR consent · ID upload</div>
-        </div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-node highlight">
-          <div class="node-tag">Reasoning</div>
-          <div class="node-title">Bedrock Agent</div>
-          <div class="node-sub">Conversation · intent · slot fill — never writes DB</div>
-        </div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-node highlight">
-          <div class="node-tag">Control Plane</div>
-          <div class="node-title">Orchestrator</div>
-          <div class="node-sub">Schema-locked router · step gates · audit</div>
+          <div class="node-tag">1</div>
+          <div class="node-title">Ask</div>
+          <div class="node-sub">Credit / mortgage questions in chat</div>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-node">
-          <div class="node-tag">Sub-Agent Actions</div>
-          <div class="node-title">3 Child Lambdas</div>
-          <div class="node-sub">Extract → Verify → Register<br><em>(each own IAM)</em></div>
+          <div class="node-tag">2</div>
+          <div class="node-title">Upload ID</div>
+          <div class="node-sub">Customer provides national ID card</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight">
+          <div class="node-tag">3</div>
+          <div class="node-title">Extract</div>
+          <div class="node-sub">Image → structured JSON identity</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight">
+          <div class="node-tag">4</div>
+          <div class="node-title">Verify</div>
+          <div class="node-sub">Bank systems + Nordic registry</div>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-node">
-          <div class="node-tag">Systems of Record</div>
-          <div class="node-title">S3 + DynamoDB</div>
-          <div class="node-sub">Docs encrypted · profile + audit state</div>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top:6px;">
-        <div class="card accent-amber">
-          <h3>Picked</h3>
-          <ul class="clean-list">
-            <li><strong>Orchestrator + specialized actions:</strong> Extract cannot write customer ledger; Register only after VERIFIED.</li>
-            <li><strong>Serverless / stateless:</strong> Pay-per-request; easy multi-region later.</li>
-          </ul>
-        </div>
-        <div class="card accent-amber">
-          <h3>Ruled Out</h3>
-          <ul class="clean-list">
-            <li><strong>Monolithic “do everything” prompt:</strong> LLM would hold write power — unacceptable for KYC.</li>
-            <li><strong>Always-on containers:</strong> Idle cost + weaker blast-radius isolation.</li>
-          </ul>
-        </div>
-        <div class="card dark-slate">
-          <h3>Business Translation</h3>
-          <ul class="clean-list">
-            <li><strong>Product:</strong> Guided chat that still completes registration.</li>
-            <li><strong>Risk:</strong> Deterministic gates + least-privilege IAM + step audit.</li>
-            <li><strong>Finance:</strong> Scale on campaign spikes; near-zero idle spend.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card" style="background:#F8FAFC; border-color:#CBD5E1; font-size:13.5px;">
-        <strong>MVP boundary (honest):</strong> ID extraction &amp; Nordic registry checks are <em>mocked</em> behind the same contracts production Textract / MitID·BankID adapters would implement — architecture is production-shaped; external authorities are stubbed for the 2-week build.
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 6: PART II — BUILD / TEST / NON-DETERMINISM -->
-  <section class="slide aws-theme" data-notes="Part II 4:00–6:00. EN: Walk the 14-day cycle fast. Who involved: solo builder + AI-assisted prototyping; stakeholders = role personas I designed for. Then 3 guardrails. ES: Enfatiza confidence < 0.9 → re-upload; VERIFIED gate antes de PutItem.">
-    <div class="slide-header">
-      <div>
-        <span class="eyebrow">Part II — Build · Test · Guardrails</span>
-        <h2>3. 14-Day Cycle &amp; How I Tamed Non-Determinism</h2>
-      </div>
-      <span class="time-pill">10 Min · 3 of 5 · ~2:00</span>
-    </div>
-    <div class="content-body">
-      <div class="grid-4">
-        <div class="card accent-amber">
-          <div class="eyebrow" style="margin-bottom:4px;">Days 1–3</div>
-          <h3>Frame &amp; Contracts</h3>
-          <p style="font-size:13px; line-height:1.4; color:var(--sf-muted);">KYC/GDPR consent gates · DynamoDB PK=<code>country#nationalId</code> · OpenAPI / Action Group schemas locked before code sprawl.</p>
-        </div>
-        <div class="card accent-amber">
-          <div class="eyebrow" style="margin-bottom:4px;">Days 4–8</div>
-          <h3>Build Sub-Agents</h3>
-          <p style="font-size:13px; line-height:1.4; color:var(--sf-muted);">Python Lambdas: extract → verify → create_customer · React upload + Bedrock agent instructions · least-privilege IAM per function.</p>
-        </div>
-        <div class="card accent-amber">
-          <div class="eyebrow" style="margin-bottom:4px;">Days 9–11</div>
-          <h3>Break It On Purpose</h3>
-          <p style="font-size:13px; line-height:1.4; color:var(--sf-muted);">Blurry/mock IDs · out-of-order turns · prompt-injection · missing consent · duplicate registration attempts.</p>
-        </div>
-        <div class="card accent-amber">
-          <div class="eyebrow" style="margin-bottom:4px;">Days 12–14</div>
-          <h3>Ship &amp; Harden</h3>
-          <p style="font-size:13px; line-height:1.4; color:var(--sf-muted);">CloudFront live demo · IAM tighten · end-to-end audit path check · demo video for reviewers.</p>
+          <div class="node-tag">5</div>
+          <div class="node-title">Register</div>
+          <div class="node-sub">Only if checks pass · no duplicates</div>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="card accent-navy">
-          <h3>Who Was Involved</h3>
+        <div class="card dark-slate">
+          <h3>Design rule that business trusts</h3>
           <ul class="clean-list">
-            <li><strong>Builder:</strong> Solo end-to-end ownership (frontend → agent → Lambdas → data).</li>
-            <li><strong>“Stakeholders”:</strong> Designed against Product / Risk / Platform personas (competition context — no bank project team).</li>
-            <li><strong>Tools:</strong> Bedrock Agents, Lambda, S3, DynamoDB, React/TS, IAM; AI-assisted prototyping under human architecture control.</li>
+            <li>The LLM converses and guides</li>
+            <li>It never writes customer records alone</li>
+            <li>Verification &amp; registration are deterministic steps</li>
           </ul>
         </div>
-        <div class="card dark-slate">
-          <h3>Non-Determinism Controls</h3>
+        <div class="card accent-amber">
+          <h3>Honest MVP boundary</h3>
           <ul class="clean-list">
-            <li><strong>Schema-locked tools:</strong> Bedrock emits typed payloads; orchestrator validates before invoke.</li>
-            <li><strong>Deterministic gates:</strong> Consent · confidence ≥ 0.9 · status=VERIFIED before any DynamoDB write.</li>
-            <li><strong>Idempotent register:</strong> <code>attribute_not_exists(PK)</code> — no duplicate customers.</li>
-            <li><strong>Fallback:</strong> Low confidence → re-upload; verify fail → structured retry (HITL-ready flag).</li>
+            <li>OCR &amp; Nordic/bank checks were simulated behind real contracts</li>
+            <li>Financial-responsibility check was scoped, not finished</li>
+            <li>Live demo shipped on CloudFront in 14 days</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: PART II — DEPLOY / MONITOR / PATH TO SHIP -->
-  <section class="slide aws-theme" data-notes="Part II 6:00–7:30. EN: Live URL exists. Separate what I watch NOW on MVP vs what a bank would watch in prod. Path to ship is proposed next steps — not claimed delivered. Friction story = black-box fear. ES: No digas ‘ya está en producción del banco’.">
+  <!-- 6 PART II BUILD + SCALE -->
+  <section class="slide aws-theme" data-notes="Part II 5:00–7:30. Light tech: Bedrock Agents, Lambda, DynamoDB, image→JSON. Then scale story: prototype became bank reference; next would be containerize / harden / real eID. Keep commercial.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part II — Deploy · Monitor · Path to Ship</span>
-        <h2>4. Live MVP Today → Bank-Ready Tomorrow</h2>
+        <span class="eyebrow">Part II — Build &amp; Scale Path</span>
+        <h2>3. How I Built It — And How It Should Scale</h2>
       </div>
-      <span class="time-pill">10 Min · 4 of 5 · ~1:30</span>
+      <span class="time-pill">10 Min · 3 of 4</span>
     </div>
     <div class="content-body">
       <div class="grid-2">
-        <div class="card accent-navy">
-          <h3>What Is Live Now</h3>
+        <div class="card accent-amber">
+          <h3>What I used (AWS stack)</h3>
           <ul class="clean-list">
-            <li><strong>Edge UI:</strong> React on CloudFront + S3 — demo URL live for walkthrough.</li>
-            <li><strong>Serverless backend:</strong> Bedrock Agent + Orchestrator + 3 action Lambdas.</li>
-            <li><strong>What I watch on the MVP:</strong> Lambda errors · invoke latency · failed extract/verify paths · duplicate-register attempts · Bedrock tool-call failures.</li>
-            <li><strong>Bank-grade KPIs I’d add next:</strong> Funnel conversion by step · confidence distribution · escalation rate · cost per successful onboard · p95 by action.</li>
+            <li><strong>Bedrock Agents</strong> — conversation &amp; intent</li>
+            <li><strong>Lambda</strong> — extract · verify · register</li>
+            <li><strong>DynamoDB + S3</strong> — profile state &amp; ID images</li>
+            <li><strong>Vision / LLM extract</strong> — ID image → JSON fields</li>
+            <li><strong>React + CloudFront</strong> — customer-facing demo</li>
           </ul>
         </div>
-        <div class="card accent-amber">
-          <h3>Path to Ship (Proposed for a Nordic Bank)</h3>
+        <div class="card accent-navy">
+          <h3>Recommended scale path</h3>
           <ul class="clean-list">
-            <li><strong>P1 — Real authorities:</strong> Swap mocks → Textract/Rekognition + MitID / BankID / FTN adapters behind same contracts.</li>
-            <li><strong>P2 — Resilience &amp; locale:</strong> EU-North + secondary region; SE/DK/NO/FI UX; CloudWatch dashboards + alarms.</li>
-            <li><strong>P3 — Credit extension:</strong> Verified profile → core credit-risk / pre-approval APIs (still deterministic — not LLM math).</li>
-            <li><strong>P4 — CRM coupling:</strong> Push verified customer into CRM / case / RM workflow (this is the Salesforce bridge).</li>
+            <li><strong>Package:</strong> container / hardened runtime with locked libs</li>
+            <li><strong>Replace mocks:</strong> real OCR + MitID / BankID / FTN</li>
+            <li><strong>Operate:</strong> dashboards, alarms, multi-region EU</li>
+            <li><strong>Extend:</strong> credit pre-check still deterministic — not LLM math</li>
+            <li><strong>Connect CRM:</strong> verified customer → case / RM workflow</li>
           </ul>
         </div>
       </div>
       <div class="card" style="background:#FFFBEB; border-color:#FDE68A;">
-        <strong style="color:#92400E;">Stakeholder friction I design for:</strong>
-        <span style="font-size:14px;"> Risk calls GenAI a “black box.” My answer: Bedrock is only the <em>conversational front door</em>; identity decisions and ledger writes stay in auditable, IAM-scoped actions. Product gets speed; Compliance gets a trail.</span>
+        <strong style="color:#92400E;">What happened next:</strong>
+        <span class="soft-note"> The prototype was taken as a <em>reference shape</em> for later build-out. My job in the interview is to show the commercial steps I took — and the production steps I would insist on next.</span>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: PART II → SALESFORCE / AGENTFORCE BRIDGE -->
-  <section class="slide aws-theme" data-notes="Part II 7:30–10:00. EN: This is the money slide for SF. Show AWS→Agentforce mapping table mentally. Differently: CRM silo + eval harness. Close: same orchestration muscle → Topics/Actions; AWS stays for heavy vision; Data 360 unifies. Learning velocity = revenue. ES: Cierra Part II diciendo ‘este patrón es transferible en semanas, no trimestres’.">
+  <!-- 7 PART II → SALESFORCE -->
+  <section class="slide aws-theme" data-notes="Part II 7:30–10:00. Money slide. Same pattern on Agentforce. Close: transfer in weeks, not quarters.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part II — Retrospective · Agentforce Mapping · Why SF Wins</span>
-        <h2>5. Same Pattern on Salesforce — Faster Value</h2>
+        <span class="eyebrow">Part II — Bridge to Salesforce</span>
+        <h2>4. Same Pattern on Agentforce — Faster Value</h2>
       </div>
-      <span class="time-pill">10 Min · 5 of 5 · ~2:30</span>
+      <span class="time-pill">10 Min · 4 of 4</span>
     </div>
     <div class="content-body">
       <div class="grid-2">
         <div class="card accent-amber">
-          <h3>What I’d Do Differently</h3>
+          <h3>I’d change one thing</h3>
           <ul class="clean-list">
-            <li><strong>CRM coupling from day 1:</strong> DynamoDB-only profile left RMs / Cases / Service Cloud out of the loop — fine for MVP, wrong for enterprise lifecycle.</li>
-            <li><strong>Eval harness day 1:</strong> Golden Nordic ID set + automated regression on extract/verify/register before prompt churn.</li>
+            <li>Couple CRM from day 1 — DynamoDB alone left RMs / Cases out</li>
+            <li>Add an eval harness early — golden IDs before prompt churn</li>
           </ul>
         </div>
         <div class="card accent-blue">
-          <h3>AWS Pattern → Agentforce Equivalents</h3>
+          <h3>AWS → Agentforce mapping</h3>
           <ul class="clean-list">
-            <li><strong>Bedrock Agent</strong> → Agentforce Agent + Topics (Onboarding / Loans / FAQ)</li>
-            <li><strong>Orchestrator + child Lambdas</strong> → Actions: Flow / Apex / External Services (sub-agent style tools)</li>
-            <li><strong>Consent + policy gates</strong> → Trust Layer + deterministic Flow decisions</li>
-            <li><strong>S3 / DynamoDB state</strong> → Data 360 + FSC objects; AWS Zero-Copy for heavy docs</li>
-            <li><strong>Heavy ID vision</strong> → Keep on AWS Lambda/Bedrock/Textract; invoke as Action</li>
+            <li>Bedrock Agent → Agentforce Topics</li>
+            <li>Child Lambdas → Flow / Apex / External Actions</li>
+            <li>Consent gates → Trust Layer + Flow decisions</li>
+            <li>Heavy ID vision → keep on AWS; call as Action</li>
+            <li>Customer state → Data 360 / FSC objects</li>
           </ul>
         </div>
       </div>
 
-      <div class="arch-flow" style="margin-top:4px;">
+      <div class="arch-flow">
         <div class="arch-node sf-highlight">
           <div class="node-tag">Agentforce</div>
           <div class="node-title">Onboarding Agent</div>
-          <div class="node-sub">Topics · Atlas · Trust Layer · Omni</div>
+          <div class="node-sub">Topics · Trust Layer</div>
         </div>
         <div class="arch-arrow">⇄</div>
         <div class="arch-node">
-          <div class="node-tag">Deterministic Actions</div>
-          <div class="node-title">Flows · Apex · APIs</div>
-          <div class="node-sub">Verify gates · Case escalate · FSC create</div>
+          <div class="node-tag">Actions</div>
+          <div class="node-title">Flow · Apex · APIs</div>
+          <div class="node-sub">Verify · escalate · create</div>
         </div>
         <div class="arch-arrow">⇄</div>
         <div class="arch-node highlight">
-          <div class="node-tag">Hyperscale + Data</div>
-          <div class="node-title">AWS + Data 360</div>
-          <div class="node-sub">Doc vision · Zero-Copy · Customer 360</div>
+          <div class="node-tag">Data + compute</div>
+          <div class="node-title">Data 360 + AWS</div>
+          <div class="node-sub">Truth + document vision</div>
         </div>
       </div>
 
-      <div class="card" style="background:var(--sf-navy); color:#FFFFFF; margin-top:4px;">
-        <strong style="color:#7DD3FC; font-size:12px; text-transform:uppercase; letter-spacing:0.06em;">Why this matters for Salesforce hiring me</strong>
-        <div style="font-size:14.5px; margin-top:6px; line-height:1.4;">I already ship the FDE pattern: business problem → multi-agent orchestration → deterministic actions → auditability → live demo in days. Mapping that muscle onto Agentforce + Data 360 is a <em>transfer</em>, not a restart — which means faster customer outcomes and faster revenue impact.</div>
+      <div class="card" style="background:var(--sf-navy); color:#FFFFFF;">
+        <strong style="color:#7DD3FC; font-size:12px; text-transform:uppercase; letter-spacing:0.06em;">Why this matters for hiring</strong>
+        <div style="font-size:15px; margin-top:6px; line-height:1.4;">
+          Business problem → agent orchestration → deterministic actions → audit trail → live demo in days.
+          Mapping that onto Agentforce is a <em>transfer</em>, not a restart.
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 9: PART III - USE CASE & DISCOVERY -->
-  <section class="slide" data-notes="Part III 0:00–2:30. EN: Approach ≠ solution. Continuity from Part II: same onboarding/service pattern, now on Agentforce. YES/NO judgment is the senior signal. ES: Empieza ‘no diseño el agente perfecto — diseño cómo llegamos a uno que el cliente posee’.">
+  <!-- 8 PART III -->
+  <section class="slide" data-notes="Part III 0–2:30. Approach ≠ full solution. YES/NO judgment is the senior signal.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — Approach (Not the Full Solution)</span>
-        <h2>1. Use Case Selection &amp; Pre-Prompt Discovery</h2>
+        <h2>1. Use Case &amp; Discovery Before Prompts</h2>
       </div>
-      <span class="time-pill">10 Min · 1 of 4 · ~2:30</span>
+      <span class="time-pill">10 Min · 1 of 4</span>
     </div>
     <div class="content-body">
-      <div class="card" style="background: var(--sf-light-blue); border-color: #BFDBFE;">
-        <strong style="color:var(--sf-navy);">Scenario (continuity from Part II):</strong>
-        <span style="font-size:14.5px;"> Regulated Nordic enterprise — <strong>Service + Onboarding Agent</strong> (policy/eligibility questions, account changes, document intake). Same problem class as my AWS MVP; now owned inside Salesforce CRM + Agentforce.</span>
+      <div class="card" style="background: var(--sf-light-blue); border-color:#BFDBFE;">
+        <strong style="color:var(--sf-navy);">Scenario:</strong>
+        Regulated Nordic enterprise — Service + Onboarding Agent (policy questions, account changes, document intake). Same problem class as Part II — now inside Salesforce.
       </div>
       <div class="grid-2">
         <div class="card accent-green">
-          <h3>When I Say YES vs. NO</h3>
+          <h3>When I say YES vs NO</h3>
           <ul class="clean-list">
-            <li><strong>YES:</strong> High-volume multi-turn work needing Knowledge + CRM Actions + clear human handoff.</li>
-            <li><strong>NO — use Flow/Apex only:</strong> Pure forms / batch jobs with no conversational uncertainty.</li>
-            <li><strong>NO — defer or redesign:</strong> High-liability decisions with zero HITL; or CRM/KB data with no owner.</li>
+            <li><strong>YES:</strong> high-volume multi-turn work + CRM Actions + clear human handoff</li>
+            <li><strong>NO:</strong> pure forms / batch with no conversational uncertainty</li>
+            <li><strong>Defer:</strong> high-liability decisions with zero HITL or unowned data</li>
           </ul>
         </div>
         <div class="card accent-navy">
-          <h3>Discovery Before Any Prompt</h3>
+          <h3>Discovery with the Strategist</h3>
           <ul class="clean-list">
-            <li><strong>With Deployment Strategist:</strong> Contact-center leads · CRM/Data architects · Legal/InfoSec.</li>
-            <li><strong>Listen for:</strong> Top intents by handle time · tribal vs documented KB · RBAC/sharing that must never leak · which writes must stay deterministic.</li>
-            <li><strong>Day-1 artifact:</strong> Value-vs-feasibility scorecard → freeze 3 MVP Topics.</li>
+            <li>Contact-center · CRM/Data · Legal/InfoSec</li>
+            <li>Listen for top intents, tribal KB, RBAC, write gates</li>
+            <li>Day-1 artifact: value/feasibility → freeze 3 Topics</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 10: PART III - AGENTFORCE DESIGN & BOUNDARIES -->
-  <section class="slide" data-notes="Part III 2:30–5:00. EN: Name components + why. Explicit NOT list. Add AWS hyperscale coupling for doc vision — shows architect you connect platforms. ES: ‘Topics ≈ intents; Actions ≈ mis child Lambdas’.">
+  <!-- 9 PART III DESIGN -->
+  <section class="slide" data-notes="Part III 2:30–5:00. Name components + what you refuse to put in the agent.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part III — Agentforce Design Boundaries</span>
-        <h2>2. Components I Use — And What I Refuse to Put in the Agent</h2>
+        <span class="eyebrow">Part III — Design Boundaries</span>
+        <h2>2. What I Use — And What I Refuse</h2>
       </div>
-      <span class="time-pill">10 Min · 2 of 4 · ~2:30</span>
+      <span class="time-pill">10 Min · 2 of 4</span>
     </div>
     <div class="content-body">
       <div class="grid-2">
         <div class="card accent-blue">
-          <h3>Agentforce Building Blocks</h3>
+          <h3>Agentforce building blocks</h3>
           <ul class="clean-list">
-            <li><strong>Scoped Topics:</strong> <em>Identity &amp; Onboarding</em>, <em>Account Servicing</em>, <em>Policy FAQ</em> — tight classifiers, no intent bleed.</li>
-            <li><strong>Actions (Flow / Apex / External):</strong> All CRM writes &amp; eligibility checks — typed contracts (same idea as my child Lambdas).</li>
-            <li><strong>Data Library + Data 360:</strong> Vetted Knowledge + federated Snowflake/AWS via hybrid search / Zero-Copy.</li>
-            <li><strong>Prompt Templates + Trust Layer:</strong> Tone, PII masking, toxicity filters, structured handoff summaries.</li>
+            <li>Scoped Topics — Onboarding · Servicing · FAQ</li>
+            <li>Actions — Flow / Apex / External (typed)</li>
+            <li>Data Library + Data 360 grounding</li>
+            <li>Prompt Templates + Trust Layer</li>
           </ul>
         </div>
         <div class="card accent-amber">
-          <h3>NOT Inside Agentforce</h3>
+          <h3>Not inside the agent</h3>
           <ul class="clean-list">
-            <li><strong>Hard calculations:</strong> Credit limits, pricing, SLA math → Apex/Flow only.</li>
-            <li><strong>Dirty-data repair:</strong> Fix upstream in Data 360 / Snowflake / Databricks — not in prompts.</li>
-            <li><strong>Heavy event routing:</strong> Platform Events / MuleSoft — not chat loops.</li>
-            <li><strong>Heavy document vision:</strong> Keep on AWS (Textract/Bedrock/Lambda); invoke as External Action.</li>
+            <li>Hard credit / pricing math → Apex/Flow</li>
+            <li>Dirty-data repair → fix upstream</li>
+            <li>Heavy routing → Platform Events / MuleSoft</li>
+            <li>Heavy document vision → AWS External Action</li>
           </ul>
         </div>
-      </div>
-      <div class="card" style="background:#F8FAFC; border-color:#CBD5E1; font-size:14px;">
-        <strong style="color:var(--sf-navy);">Platform coupling:</strong> Agentforce = engagement + CRM authority · AWS = hyperscale doc/AI compute when needed · Data 360 = customer truth. Same orchestration pattern as Part II — different control plane.
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 11: PART III - 12-WEEK CADENCE & DONE -->
-  <section class="slide" data-notes="Part III 5:00–7:30. EN: Cadence is the product. Done = customer owns it. Note 85% as target assumption. ES: Enfatiza Day-10 sandbox demo — señal FDE de velocidad.">
+  <!-- 10 PART III CADENCE -->
+  <section class="slide" data-notes="Part III 5:00–7:30. Cadence is the product. Done = customer owns it.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part III — Delivery Cadence</span>
+        <span class="eyebrow">Part III — Delivery</span>
         <h2>3. 12 Weeks to Customer Ownership</h2>
       </div>
-      <span class="time-pill">10 Min · 3 of 4 · ~2:30</span>
+      <span class="time-pill">10 Min · 3 of 4</span>
     </div>
     <div class="content-body">
       <div class="grid-4">
         <div class="card accent-navy">
-          <div class="eyebrow">Weeks 1–2</div>
-          <h3>Discover &amp; Spike</h3>
+          <div class="eyebrow">W1–2</div>
+          <h3>Discover</h3>
           <ul class="clean-list">
-            <li>Lock top 3 Topics by ROI.</li>
-            <li>Data Library + API readiness audit.</li>
-            <li><strong>Sandbox prototype by Day 10.</strong></li>
+            <li>Lock 3 Topics</li>
+            <li>Data / API audit</li>
+            <li>Sandbox by Day 10</li>
           </ul>
         </div>
         <div class="card accent-blue">
-          <div class="eyebrow">Weeks 3–6</div>
-          <h3>Build Actions</h3>
+          <div class="eyebrow">W3–6</div>
+          <h3>Build</h3>
           <ul class="clean-list">
-            <li>Flows/Apex/External Actions.</li>
-            <li>Trust Layer + Omni escalation.</li>
-            <li>Weekly sponsor demos.</li>
+            <li>Actions + Trust</li>
+            <li>Omni escalation</li>
+            <li>Weekly demos</li>
           </ul>
         </div>
         <div class="card accent-blue">
-          <div class="eyebrow">Weeks 7–9</div>
-          <h3>Eval &amp; Shadow</h3>
+          <div class="eyebrow">W7–9</div>
+          <h3>Prove</h3>
           <ul class="clean-list">
-            <li>Testing Center batch evals.</li>
-            <li>Injection + RBAC red-team.</li>
-            <li>~10% shadow traffic pilot.</li>
+            <li>Batch evals</li>
+            <li>RBAC red-team</li>
+            <li>Shadow pilot</li>
           </ul>
         </div>
         <div class="card accent-green">
-          <div class="eyebrow">Weeks 10–12</div>
-          <h3>Go-Live &amp; Handoff</h3>
+          <div class="eyebrow">W10–12</div>
+          <h3>Handoff</h3>
           <ul class="clean-list">
-            <li>Rollout + KPI dashboard.</li>
-            <li>Pair + playbook to client builders.</li>
-            <li>Backlog Phase-2 Topics.</li>
+            <li>KPI dashboard</li>
+            <li>Client playbook</li>
+            <li>Phase-2 backlog</li>
           </ul>
         </div>
       </div>
-
       <div class="card" style="background:#F0FDF4; border-color:#BBF7D0;">
-        <h3 style="color:#166534; margin-bottom:6px;">Definition of Done = Customer Self-Sufficiency</h3>
-        <div class="grid-3" style="font-size:13.5px; color:#1E293B;">
-          <div><strong>1. Reliable:</strong> Topic routing target ≥85% [ASSUMPTION — tune with customer], zero critical RBAC/PII leaks, Omni human fallback proven.</div>
-          <div><strong>2. Measurable:</strong> Live dashboard — containment, CSAT, latency, handle-time delta.</div>
-          <div><strong>3. Owned:</strong> Regression suite + trained client admins/devs who can add Topics without Salesforce on-site.</div>
-        </div>
+        <strong style="color:#166534;">Done =</strong> reliable · measurable · owned by the customer without me on-site.
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 12: PART III - RISKS -->
-  <section class="slide" data-notes="Part III 7:30–10:00. EN: Senior move = name risks in Week 1. Three only. Close Part III ready for Q&A. ES: ‘No espero a la semana 10 para descubrir que no hay API’.">
+  <!-- 11 PART III RISKS -->
+  <section class="slide" data-notes="Part III 7:30–10:00. Name risks in Week 1. Three only.">
     <div class="slide-header">
       <div>
-        <span class="eyebrow">Part III — Risk Discipline</span>
-        <h2>4. Top 3 Derailers — Surfaced in Week 1</h2>
+        <span class="eyebrow">Part III — Risks</span>
+        <h2>4. Top 3 Derailers — Week 1</h2>
       </div>
-      <span class="time-pill">10 Min · 4 of 4 · ~2:30</span>
+      <span class="time-pill">10 Min · 4 of 4</span>
     </div>
     <div class="content-body">
       <table class="clean-table">
         <thead>
           <tr>
-            <th style="width:22%;">Risk</th>
-            <th style="width:36%;">How It Kills the Engagement</th>
-            <th style="width:42%;">Week-1 Action</th>
+            <th>Risk</th>
+            <th>Why it kills delivery</th>
+            <th>Week-1 move</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Stale / unowned Knowledge</strong></td>
-            <td>Contradictory answers → instant trust collapse.</td>
-            <td><strong>Data readiness audit:</strong> sample top cases vs KB; assign owners; Day-1 grounding = verified sources only.</td>
+            <td><strong>Stale Knowledge</strong></td>
+            <td>Contradictory answers → trust collapse</td>
+            <td>Data readiness audit + owners</td>
           </tr>
           <tr>
-            <td><strong>2. Integration / InfoSec lag</strong></td>
-            <td>6-week wait for core-banking/ERP creds → no E2E test.</td>
-            <td><strong>Mock OpenAPI by Day 3</strong> + submit least-privilege access requests in Week 1 (same pattern as my AWS mocks).</td>
+            <td><strong>Integration lag</strong></td>
+            <td>No E2E test for weeks</td>
+            <td>Mock APIs Day 3 + access requests Week 1</td>
           </tr>
           <tr>
-            <td><strong>3. Scope boil-the-ocean</strong></td>
-            <td>15 intents in Phase 1 → weak prompts, missed go-live.</td>
-            <td>With Strategist: <strong>freeze 3 Topics</strong> on value/feasibility scorecard; backlog the rest.</td>
+            <td><strong>Scope explosion</strong></td>
+            <td>15 intents → weak go-live</td>
+            <td>Freeze 3 Topics with Strategist</td>
           </tr>
         </tbody>
       </table>
-      <div class="card" style="background:var(--sf-light-blue); border-color:#BFDBFE; font-size:14px;">
-        <strong style="color:var(--sf-navy);">FDE posture:</strong> I optimize for a customer who can run without me at week 12 — not for a demo that only I can operate.
-      </div>
     </div>
   </section>
 
-  <!-- SLIDE 13: PART IV - WHY HIRE ME -->
-  <section class="slide" data-notes="Part IV 0:00–4:00. EN: Three reasons + ramp plan. Architect cared about onboarding speed → revenue. ES: Cierra con ‘transfer, not restart’ y el plan 30 días.">
+  <!-- 12 PART IV -->
+  <section class="slide" data-notes="Part IV. Three reasons + ramp plan. Transfer, not restart.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part IV — Closing</span>
         <h2>Why Hire Me — And How Fast I Create Value</h2>
       </div>
-      <span class="time-pill">5 Min · Why Hire · ~4:00</span>
+      <span class="time-pill">5 Min</span>
     </div>
     <div class="content-body">
       <div class="grid-3">
         <div class="card accent-blue">
-          <h3>1. Ramp Speed → Revenue</h3>
+          <h3>1. Ramp → revenue</h3>
           <ul class="clean-list">
-            <li><strong>Learning velocity:</strong> 7 AWS/OCI cloud+AI certs; Agentforce Champion &amp; Innovator in progress.</li>
-            <li><strong>Pattern transfer:</strong> Bedrock + orchestrated actions + guardrails → Agentforce Topics/Actions/Data 360 — weeks, not quarters.</li>
+            <li>Cloud/AI certs + Agentforce path in progress</li>
+            <li>Pattern transfer in weeks, not quarters</li>
           </ul>
         </div>
         <div class="card accent-navy">
-          <h3>2. Senior FDE Duality</h3>
+          <h3>2. Senior duality</h3>
           <ul class="clean-list">
-            <li><strong>Boardroom ↔ codebase:</strong> Chalmers Innovation MSc + $20M+ impact; partner cleanly with Deployment Strategists.</li>
-            <li><strong>Judgment:</strong> 2-week MVPs when speed wins; deterministic gates when compliance is on the line.</li>
+            <li>Boardroom ↔ codebase with Strategists</li>
+            <li>Speed when it wins · gates when compliance matters</li>
           </ul>
         </div>
         <div class="card accent-green">
-          <h3>3. Force Multiplier</h3>
+          <h3>3. Force multiplier</h3>
           <ul class="clean-list">
-            <li><strong>Playbooks &amp; mentoring:</strong> Codify field patterns; raise the team via pair/review.</li>
-            <li><strong>Product loop:</strong> Surface real customer edge cases to SF Product/Engineering (field → roadmap).</li>
+            <li>Playbooks · mentoring · pair/review</li>
+            <li>Field insights → Product roadmap</li>
           </ul>
         </div>
       </div>
-
       <div class="grid-3">
         <div class="card" style="background:var(--sf-navy); color:#FFF;">
           <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; font-weight:700;">Days 1–10</div>
-          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Shadow a live deployment · finish Agentforce Specialist path · map first customer Topic/Action skeleton.</div>
+          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Shadow a deployment · finish Agentforce path · sketch first Topic/Action.</div>
         </div>
         <div class="card" style="background:var(--sf-navy); color:#FFF;">
           <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; font-weight:700;">Day 30</div>
-          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Ship first production-shaped customer Action/Topic pattern · document reusable playbook for the squad.</div>
+          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Ship first reusable customer pattern · document the playbook.</div>
         </div>
         <div class="card" style="background:var(--sf-navy); color:#FFF;">
           <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; font-weight:700;">Day 90</div>
-          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Own a workstream end-to-end with Strategist · mentor a Builder · feed ≥1 field insight to Product.</div>
+          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Own a workstream with Strategist · mentor · feed Product.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 14: THANK YOU -->
-  <section class="slide hero-dark" data-notes="Part IV 4:00–5:00. EN: Thank panel. Offer live demo / deeper architecture. Stop talking. ES: Sonríe; no rellenes silencio.">
+  <!-- 13 THANK YOU -->
+  <section class="slide hero-dark" data-notes="Thank panel. Offer live demo. Stop talking.">
     <div>
-      <span class="eyebrow" style="font-size:14px;">Salesforce | Senior Forward Deployed Engineer — Stockholm</span>
+      <span class="eyebrow" style="font-size:13px;">Senior Forward Deployed Engineer — Stockholm · JR368804</span>
     </div>
     <div style="max-width: 820px;">
-      <h1 style="font-size: 52px;">Thank You</h1>
-      <p style="font-size: 21px; color: #E0F2FE; margin-top: 16px; line-height: 1.45;">
-        Ready to transfer proven multi-agent delivery patterns onto Agentforce — and ship trusted outcomes with Nordic &amp; European enterprise customers.
+      <h1 style="font-size: 48px;">Thank You</h1>
+      <p style="font-size: 20px; color: #E0F2FE; margin-top: 14px; line-height: 1.45;">
+        Ready to transfer proven multi-agent delivery onto Agentforce — and ship trusted outcomes with Nordic &amp; European customers.
       </p>
-      <div style="margin-top: 28px; display:flex; gap: 18px; flex-wrap:wrap; font-size:15px; color:#BAE6FD;">
+      <div style="margin-top: 24px; display:flex; gap: 14px; flex-wrap:wrap; font-size:15px; color:#BAE6FD;">
         <div><strong>Juan Pablo Zúñiga Hidalgo</strong></div>
         <div>•</div>
         <div>juanpablo.zunigah@gmail.com</div>
         <div>•</div>
         <div>+46 72 997 1641</div>
-        <div>•</div>
-        <div>github.com/juanpablozunigahidalgo</div>
       </div>
-      <div style="margin-top: 22px; font-size:14px; color:#90D0FE;">
-        Happy to open the live demo or go deeper on any architecture layer.
+      <div style="margin-top: 18px; font-size:14px; color:#90D0FE;">
+        Happy to open the live demo or go deeper on any layer.
       </div>
     </div>
     <div style="font-size: 13px; color: #90D0FE;">
-      Press <strong>N</strong> for speaker notes · <strong>← / →</strong> to navigate
+      Appendix next · Press <strong>N</strong> for notes · <strong>← / →</strong> to navigate
+    </div>
+  </section>
+
+  <!-- 14 APPENDIX INDEX -->
+  <section class="slide" data-notes="Appendix for sharing the link. Point panel to hub, CV PDF, JD.">
+    <div class="slide-header">
+      <div>
+        <span class="eyebrow">Appendix</span>
+        <h2>Share Pack — Links for the Panel</h2>
+      </div>
+      <span class="time-pill">Reference</span>
+    </div>
+    <div class="content-body">
+      <div class="grid-2">
+        <div class="card accent-blue">
+          <h3>Online packet</h3>
+          <ul class="clean-list">
+            <li><a class="inline-link" href="../index.html">Interview Hub</a> — landing page with all links</li>
+            <li><a class="inline-link" href="../source-materials/CV-JuanPabloZH.pdf" target="_blank" rel="noopener">CV (PDF)</a> — open in browser</li>
+            <li><a class="inline-link" href="../job-description.html">Job Description</a> — JR368804 full text</li>
+          </ul>
+        </div>
+        <div class="card accent-navy">
+          <h3>Case study artifacts</h3>
+          <ul class="clean-list">
+            <li><a class="inline-link" href="https://d32wpenppszr7s.cloudfront.net/" target="_blank" rel="noopener">Live CloudFront demo</a></li>
+            <li><a class="inline-link" href="https://github.com/juanpablozunigahidalgo/AWS-CLOUDINTEGRATED-GENAI-BANK-ID-CREDIT-PROCESSING" target="_blank" rel="noopener">AWS project GitHub</a></li>
+            <li><a class="inline-link" href="../source-materials/Intelligent-Onboarding-Verification-System.pdf" target="_blank" rel="noopener">Onboarding PDF</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="background:var(--sf-light-blue); border-color:#BFDBFE;">
+        <strong style="color:var(--sf-navy);">Public GitHub Pages URL:</strong>
+        <div class="soft-note" style="margin-top:6px;">
+          https://juanpablozunigahidalgo.github.io/salesforce-forward-deployed-engineer-2026/
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 APPENDIX JD SUMMARY -->
+  <section class="slide" data-notes="Short JD reminder if someone asks what role this pack is for.">
+    <div class="slide-header">
+      <div>
+        <span class="eyebrow">Appendix — Role</span>
+        <h2>Senior Forward Deployed Engineer — Sweden</h2>
+      </div>
+      <span class="time-pill">JR368804</span>
+    </div>
+    <div class="content-body">
+      <div class="grid-3">
+        <div class="card accent-navy">
+          <h3>Posting</h3>
+          <ul class="clean-list">
+            <li>Sales · Stockholm · Full time</li>
+            <li>Posted 19 November 2026</li>
+            <li>Job ref: JR368804</li>
+          </ul>
+        </div>
+        <div class="card accent-blue">
+          <h3>Mandate in one line</h3>
+          <p class="soft-note" style="margin:0;">
+            Technical Builder who designs, ships, and hardens agentic AI inside enterprise customer environments — partnered with a Deployment Strategist.
+          </p>
+        </div>
+        <div class="card accent-green">
+          <h3>Full text</h3>
+          <p class="soft-note" style="margin:0;">
+            Complete description (responsibilities, requirements, nice-to-haves) lives in the hub:
+            <a class="inline-link" href="../job-description.html">job-description.html</a>
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>What the role actually builds</h3>
+        <ul class="clean-list">
+          <li>Agentforce agents: logic, tool calls, multi-agent orchestration, guardrails</li>
+          <li>Data lifecycle across Data 360 / Snowflake / Databricks</li>
+          <li>Production handoff, KPI dashboards, reusable playbooks, mentoring</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1164,7 +1075,7 @@
 </div>
 
 <div class="controls-bar">
-  <div id="slideIndicator" style="font-weight:600; color:#F8FAFC;">Slide 1 / 14 — Cover</div>
+  <div id="slideIndicator" style="font-weight:600; color:#F8FAFC;">Slide 1 / 15 — Cover</div>
   <div class="nav-buttons">
     <button class="nav-btn" onclick="toggleNotes()">Speaker Notes (N)</button>
     <button class="nav-btn" onclick="prevSlide()">← Prev</button>
@@ -1181,9 +1092,7 @@
   let current = 0;
 
   function updateSlide() {
-    slides.forEach((s, i) => {
-      s.classList.toggle('active', i === current);
-    });
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
     const titleEl = slides[current].querySelector('h2, h1');
     const shortTitle = titleEl ? titleEl.innerText.slice(0, 48) : '';
     indicator.textContent = `Slide ${current + 1} / ${slides.length} — ${shortTitle}`;
@@ -1191,23 +1100,9 @@
     notesText.textContent = slides[current].getAttribute('data-notes') || '';
   }
 
-  function nextSlide() {
-    if (current < slides.length - 1) {
-      current++;
-      updateSlide();
-    }
-  }
-
-  function prevSlide() {
-    if (current > 0) {
-      current--;
-      updateSlide();
-    }
-  }
-
-  function toggleNotes() {
-    notesDrawer.classList.toggle('open');
-  }
+  function nextSlide() { if (current < slides.length - 1) { current++; updateSlide(); } }
+  function prevSlide() { if (current > 0) { current--; updateSlide(); } }
+  function toggleNotes() { notesDrawer.classList.toggle('open'); }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
