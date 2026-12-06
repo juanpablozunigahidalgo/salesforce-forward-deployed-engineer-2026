@@ -454,20 +454,26 @@
     a.resource-chip { flex: 1 1 140px; }
   }
 
-  .avatar-circle {
+  .avatar-whoami-wrap {
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
-    object-fit: cover;
+    overflow: hidden;
     flex-shrink: 0;
-    display: block;
-  }
-
-  .avatar-circle.avatar-whoami {
-    width: 176px;
-    height: 176px;
-    /* Pull crop up so the face sits in the circle, not the neck */
-    object-position: center 8%;
     border: 3px solid #0176D3;
     box-shadow: 0 8px 24px rgba(3, 45, 96, 0.14);
+    background: #E8E8E8;
+  }
+
+  .avatar-whoami-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Face sits mid-frame in the source photo — center on it, then zoom in */
+    object-position: center 38%;
+    transform: scale(1.45);
+    transform-origin: center 35%;
+    display: block;
   }
 
   .whoami-hero {
@@ -562,7 +568,9 @@
     </div>
     <div class="content-body">
       <div class="whoami-hero">
-        <img class="avatar-circle avatar-whoami" src="assets/juan-pablo-portrait.jpg?v=2" alt="Juan Pablo Zúñiga Hidalgo" width="176" height="176">
+        <div class="avatar-whoami-wrap">
+          <img src="assets/juan-pablo-portrait.jpg?v=3" alt="Juan Pablo Zúñiga Hidalgo" width="200" height="200">
+        </div>
         <div>
           <p class="one-liner" style="margin:0;">Can-do mindset</p>
           <p class="soft-note" style="margin-top:8px; max-width:42ch;">Juan Pablo Zúñiga Hidalgo · AI Solutions Architect &amp; Full-Stack Builder</p>
