@@ -527,6 +527,63 @@
     font-size: 56px;
   }
 
+  .hire-lead {
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--sf-navy);
+    max-width: 48ch;
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  .hire-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 920px;
+  }
+
+  .hire-row {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #B0D5F6;
+  }
+
+  .hire-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+  .hire-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--sf-blue);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .hire-copy {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--sf-text);
+  }
+
+  .hire-close {
+    margin-top: 6px;
+    padding: 16px 18px;
+    background: var(--sf-navy);
+    color: #FFFFFF;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.45;
+    max-width: 920px;
+  }
+
+  @media (max-width: 800px) {
+    .hire-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+
   @media (max-width: 900px) {
     .cover-layout {
       grid-template-columns: 1fr;
@@ -1291,43 +1348,24 @@
       </div>
       <span class="time-pill">5 Min</span>
     </div>
-    <div class="content-body">
-      <div class="grid-3">
-        <div class="card accent-blue">
-          <h3>1. Ramp → revenue</h3>
-          <ul class="clean-list">
-            <li>Cloud/AI certs + Agentforce path in progress</li>
-            <li>Pattern transfer in weeks, not quarters</li>
-          </ul>
+    <div class="content-body" style="justify-content:center; gap:22px;">
+      <p class="hire-lead">Not another stack checklist — a Builder who ships with people.</p>
+      <div class="hire-list">
+        <div class="hire-row">
+          <div class="hire-label">International rooms</div>
+          <p class="hire-copy">At Oracle EU I worked with enterprises across industries and cultures — translating messy business needs into AI that executives and engineers could both trust.</p>
         </div>
-        <div class="card accent-navy">
-          <h3>2. Senior duality</h3>
-          <ul class="clean-list">
-            <li>Boardroom ↔ codebase with Strategists</li>
-            <li>Speed when it wins · gates when compliance matters</li>
-          </ul>
+        <div class="hire-row">
+          <div class="hire-label">Cloud at every scale</div>
+          <p class="hire-copy">I have built in startups, mid-size product teams, and global enterprises — from Antler ventures to Volvo, Lynk &amp; Co, and Danske-class work. Same judgment: move fast when it is safe, put gates when trust is on the line.</p>
         </div>
-        <div class="card accent-green">
-          <h3>3. Force multiplier</h3>
-          <ul class="clean-list">
-            <li>Playbooks · mentoring · pair/review</li>
-            <li>Field insights → Product roadmap</li>
-          </ul>
+        <div class="hire-row">
+          <div class="hire-label">Team first</div>
+          <p class="hire-copy">I like people to grow next to me. Pairing, mentoring, and lifting the room is how I work — the same force-multiplier this Senior Builder role asks for beside a Strategist.</p>
         </div>
       </div>
-      <div class="grid-3">
-        <div class="card" style="background:var(--sf-navy); color:#FFF;">
-          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; font-weight:700;">Days 1–10</div>
-          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Shadow a deployment · finish Agentforce path · sketch first Topic/Action.</div>
-        </div>
-        <div class="card" style="background:var(--sf-navy); color:#FFF;">
-          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; font-weight:700;">Day 30</div>
-          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Ship first reusable customer pattern · document the playbook.</div>
-        </div>
-        <div class="card" style="background:var(--sf-navy); color:#FFF;">
-          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; font-weight:700;">Day 90</div>
-          <div style="font-size:14px; margin-top:6px; line-height:1.4;">Own a workstream with Strategist · mentor · feed Product.</div>
-        </div>
+      <div class="hire-close">
+        Soft skills plus current tech is not a slogan. It is how I deliver across cultures, industries, and company sizes — and why I fit the Nordic Builder team.
       </div>
     </div>
   </section>
