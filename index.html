@@ -913,7 +913,7 @@
         <span class="eyebrow">Part II — What I Built</span>
         <h2>Danske Bank — Loan &amp; Onboarding Agent MVP</h2>
       </div>
-      <span class="time-pill">10 Min · 1 of 4</span>
+      <span class="time-pill">10 Min · 1 of 3</span>
     </div>
     <div class="content-body" style="gap:20px;">
       <div class="card accent-navy" style="padding:22px 24px;">
@@ -956,7 +956,7 @@
         <span class="eyebrow">Part II — What I Built</span>
         <h2>What the Agent Actually Does</h2>
       </div>
-      <span class="time-pill">10 Min · 2 of 4</span>
+      <span class="time-pill">10 Min · 2 of 3</span>
     </div>
     <div class="content-body">
       <div class="arch-flow">
@@ -1019,7 +1019,7 @@
         <span class="eyebrow">Part II — What I Built</span>
         <h2>How I Built It — And How It Should Scale</h2>
       </div>
-      <span class="time-pill">10 Min · 3 of 4</span>
+      <span class="time-pill">10 Min · 3 of 3</span>
     </div>
     <div class="content-body">
       <div class="grid-2">
@@ -1101,128 +1101,113 @@
     </div>
   </section>
 
-  <!-- 8 PART II → SALESFORCE -->
-  <section class="slide aws-theme" data-notes="Part II 7:30–10:00. Money slide. Same pattern on Agentforce. Close: transfer in weeks, not quarters.">
-    <div class="slide-header">
-      <div>
-        <span class="eyebrow">Part II — What I Built</span>
-        <h2>Same Pattern on Agentforce — Faster Value</h2>
-      </div>
-      <span class="time-pill">10 Min · 4 of 4</span>
-    </div>
-    <div class="content-body">
-      <div class="grid-2">
-        <div class="card accent-amber">
-          <h3>I’d change one thing</h3>
-          <ul class="clean-list">
-            <li>Couple CRM from day 1 — DynamoDB alone left RMs / Cases out</li>
-            <li>Add an eval harness early — golden IDs before prompt churn</li>
-          </ul>
-        </div>
-        <div class="card accent-blue">
-          <h3>AWS → Agentforce mapping</h3>
-          <ul class="clean-list">
-            <li>Bedrock Agent → Agentforce Topics</li>
-            <li>Child Lambdas → Flow / Apex / External Actions</li>
-            <li>Consent gates → Trust Layer + Flow decisions</li>
-            <li>Heavy ID vision → keep on AWS; call as Action</li>
-            <li>Customer state → Data 360 / FSC objects</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="arch-flow">
-        <div class="arch-node sf-highlight">
-          <div class="node-tag">Agentforce</div>
-          <div class="node-title">Onboarding Agent</div>
-          <div class="node-sub">Topics · Trust Layer</div>
-        </div>
-        <div class="arch-arrow">⇄</div>
-        <div class="arch-node">
-          <div class="node-tag">Actions</div>
-          <div class="node-title">Flow · Apex · APIs</div>
-          <div class="node-sub">Verify · escalate · create</div>
-        </div>
-        <div class="arch-arrow">⇄</div>
-        <div class="arch-node highlight">
-          <div class="node-tag">Data + compute</div>
-          <div class="node-title">Data 360 + AWS</div>
-          <div class="node-sub">Truth + document vision</div>
-        </div>
-      </div>
-
-      <div class="card" style="background:var(--sf-navy); color:#FFFFFF;">
-        <strong style="color:#7DD3FC; font-size:12px; text-transform:uppercase; letter-spacing:0.06em;">Why this matters for hiring</strong>
-        <div style="font-size:15px; margin-top:6px; line-height:1.4;">
-          Business problem → agent orchestration → deterministic actions → audit trail → live demo in days.
-          Mapping that onto Agentforce is a <em>transfer</em>, not a restart.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 PART III -->
-  <section class="slide" data-notes="Part III 0–2:30. Approach ≠ full solution. YES/NO judgment is the senior signal.">
+  <!-- 8 PART III DISCOVERY -->
+  <section class="slide" data-notes="Part III 0–2:30. Same cost problem as the demo. Do not claim production Agentforce. YES = loan Q&amp;A plus ID into CRM with a human gate. NO = the model deciding credit or writing the customer. Defer = unnamed owner or consent. Freeze two journeys only.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>Use Case &amp; Discovery Before Prompts</h2>
+        <h2>Discovery Before Prompts</h2>
       </div>
       <span class="time-pill">10 Min · 1 of 4</span>
     </div>
     <div class="content-body">
-      <div class="card" style="background: var(--sf-light-blue); border-color:#BFDBFE;">
-        <strong style="color:var(--sf-navy);">Scenario:</strong>
-        Regulated Nordic enterprise — Service + Onboarding Agent (policy questions, account changes, document intake). Same problem class as Part II — now inside Salesforce.
+      <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
+        <p style="margin:0; font-size:16px; line-height:1.45; color:var(--sf-navy);">
+          The cost of loan questions and unsafe onboarding does not change when the cloud does.
+          <strong>Salesforce is now the system of record.</strong>
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-navy">
+          <h3>Who owns the answers</h3>
+          <p class="soft-note" style="margin:0;">Loan and mortgage wording has one owner. If two sources disagree, the agent stays off that topic.</p>
+        </div>
+        <div class="card accent-blue">
+          <h3>Who owns identity</h3>
+          <p class="soft-note" style="margin:0;">The ID photo is evidence. Bank systems and the Nordic registry remain the truth — same as the demo.</p>
+        </div>
+        <div class="card accent-green">
+          <h3>Who may write</h3>
+          <p class="soft-note" style="margin:0;">A customer record is created only after checks pass. Otherwise a person gets the case.</p>
+        </div>
       </div>
       <div class="grid-2">
-        <div class="card accent-green">
-          <h3>When I say YES vs NO</h3>
+        <div class="card accent-navy">
+          <h3>Where I say yes, no, or wait</h3>
           <ul class="clean-list">
-            <li><strong>YES:</strong> high-volume multi-turn work + CRM Actions + clear human handoff</li>
-            <li><strong>NO:</strong> pure forms / batch with no conversational uncertainty</li>
-            <li><strong>Defer:</strong> high-liability decisions with zero HITL or unowned data</li>
+            <li><strong>Yes:</strong> high-volume loan questions, plus ID intake that lands in CRM with a human gate</li>
+            <li><strong>No:</strong> the model deciding credit, price, or registration</li>
+            <li><strong>Wait:</strong> any journey whose data owner or consent is still unnamed</li>
           </ul>
         </div>
-        <div class="card accent-navy">
-          <h3>Discovery with the Strategist</h3>
+        <div class="card accent-blue">
+          <h3>Day 1 with the Strategist</h3>
           <ul class="clean-list">
-            <li>Contact-center · CRM/Data · Legal/InfoSec</li>
-            <li>Listen for top intents, tribal KB, RBAC, write gates</li>
-            <li>Day-1 artifact: value/feasibility → freeze 3 Topics</li>
+            <li>Room: advisors, the data owner, Legal</li>
+            <li>Output: freeze two journeys only</li>
+            <li>Loan questions · ID onboarding</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9 PART III DESIGN -->
-  <section class="slide" data-notes="Part III 2:30–5:00. Name components + what you refuse to put in the agent.">
+  <!-- 9 PART III TRANSFER -->
+  <section class="slide" data-notes="Part III 2:30–5:00. Walk the same five steps as the demo. Agentforce owns the conversation and the customer record. Vision and bank checks stay called services. The model never writes. Do not claim production Apex.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>What I Use — And What I Refuse</h2>
+        <h2>Same Five Steps — Now on Agentforce</h2>
       </div>
       <span class="time-pill">10 Min · 2 of 4</span>
     </div>
     <div class="content-body">
+      <div class="arch-flow">
+        <div class="arch-node sf-highlight">
+          <div class="node-tag">1 · Talk</div>
+          <div class="node-title">Loan questions</div>
+          <div class="node-sub">Topic grounded in Data 360</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="node-tag">2 · Ask</div>
+          <div class="node-title">Upload ID</div>
+          <div class="node-sub">Still a customer action</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="node-tag">3 · Call</div>
+          <div class="node-title">Extract</div>
+          <div class="node-sub">Vision returns typed JSON</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight">
+          <div class="node-tag">4 · Decide</div>
+          <div class="node-title">Verify</div>
+          <div class="node-sub">Flow or service. Model never writes</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node sf-highlight">
+          <div class="node-tag">5 · Record</div>
+          <div class="node-title">Register</div>
+          <div class="node-sub">CRM only if checks pass — else a Case</div>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="card accent-blue">
-          <h3>Agentforce building blocks</h3>
+          <h3>What moves into Salesforce</h3>
           <ul class="clean-list">
-            <li>Scoped Topics — Onboarding · Servicing · FAQ</li>
-            <li>Actions — Flow / Apex / External (typed)</li>
-            <li>Data Library + Data 360 grounding</li>
-            <li>Prompt Templates + Trust Layer</li>
+            <li>The conversation, and the customer it creates</li>
+            <li>Loan answers, grounded in one knowledge source</li>
+            <li>The handoff when a check fails</li>
           </ul>
         </div>
-        <div class="card accent-amber">
-          <h3>Not inside the agent</h3>
+        <div class="card accent-navy">
+          <h3>What stays a called service</h3>
           <ul class="clean-list">
-            <li>Hard credit / pricing math → Apex/Flow</li>
-            <li>Dirty-data repair → fix upstream</li>
-            <li>Heavy routing → Platform Events / MuleSoft</li>
-            <li>Heavy document vision → AWS External Action</li>
+            <li>ID image → structured fields. The agent does not invent them</li>
+            <li>Bank and Nordic verification</li>
+            <li>Any credit check — still deterministic, still unfinished on purpose</li>
           </ul>
         </div>
       </div>
@@ -1230,11 +1215,11 @@
   </section>
 
   <!-- 10 PART III CADENCE -->
-  <section class="slide" data-notes="Part III 5:00–7:30. Cadence is the product. Done = customer owns it.">
+  <section class="slide" data-notes="Part III 5:00–7:30. Business cadence, not a training plan. Platform depth happens in parallel with the Strategist. Done = lower cost on two journeys, no unsafe writes, customer owns the playbook.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>12 Weeks to Customer Ownership</h2>
+        <h2>Twelve Weeks to Ownership</h2>
       </div>
       <span class="time-pill">10 Min · 3 of 4</span>
     </div>
@@ -1244,51 +1229,54 @@
           <div class="eyebrow">W1–2</div>
           <h3>Discover</h3>
           <ul class="clean-list">
-            <li>Lock 3 Topics</li>
-            <li>Data / API audit</li>
-            <li>Sandbox by Day 10</li>
+            <li>Lock the two journeys</li>
+            <li>Name the data owners</li>
+            <li>Mock the verify APIs</li>
           </ul>
         </div>
         <div class="card accent-blue">
           <div class="eyebrow">W3–6</div>
           <h3>Build</h3>
           <ul class="clean-list">
-            <li>Actions + Trust</li>
-            <li>Omni escalation</li>
-            <li>Weekly demos</li>
+            <li>Topics and Actions</li>
+            <li>Trust Layer and escalation</li>
+            <li>A demo every week</li>
           </ul>
         </div>
         <div class="card accent-blue">
           <div class="eyebrow">W7–9</div>
           <h3>Prove</h3>
           <ul class="clean-list">
-            <li>Batch evals</li>
-            <li>RBAC red-team</li>
-            <li>Shadow pilot</li>
+            <li>Golden-ID evals first</li>
+            <li>Advisors in shadow</li>
+            <li>No prompt churn without a failing case</li>
           </ul>
         </div>
         <div class="card accent-green">
           <div class="eyebrow">W10–12</div>
           <h3>Handoff</h3>
           <ul class="clean-list">
-            <li>KPI dashboard</li>
-            <li>Client playbook</li>
-            <li>Phase-2 backlog</li>
+            <li>Cost on those two journeys</li>
+            <li>Playbook the team can run</li>
+            <li>Phase-2 list, not scope creep</li>
           </ul>
         </div>
       </div>
-      <div class="card" style="background:#F0FDF4; border-color:#BBF7D0;">
-        <strong style="color:#166534;">Done =</strong> reliable · measurable · owned by the customer without me on-site.
+      <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
+        <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-navy);">
+          <strong>Done</strong> means lower cost on loan questions and onboarding, with no unsafe writes, and a team that runs it without me on site.
+          Platform depth happens in parallel with the Strategist — scope is frozen before I am an expert.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- 11 PART III RISKS -->
-  <section class="slide" data-notes="Part III 7:30–10:00. Name risks in Week 1. Three only.">
+  <section class="slide" data-notes="Part III 7:30–10:00. Three risks from this project, named in week 1. Stale loan answers. Fragile identity extract. Scope creep into credit. Do not add a fourth.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part III — My Approach</span>
-        <h2>Top 3 Derailers — Week 1</h2>
+        <h2>Three Ways This Engagement Fails</h2>
       </div>
       <span class="time-pill">10 Min · 4 of 4</span>
     </div>
@@ -1296,26 +1284,26 @@
       <table class="clean-table">
         <thead>
           <tr>
-            <th>Risk</th>
-            <th>Why it kills delivery</th>
+            <th>What I already saw</th>
+            <th>Why it burns the branch</th>
             <th>Week-1 move</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Stale Knowledge</strong></td>
-            <td>Contradictory answers → trust collapse</td>
-            <td>Data readiness audit + owners</td>
+            <td><strong>Loan answers that disagree</strong></td>
+            <td>Customers stop trusting the cheaper channel</td>
+            <td>Name the knowledge owner before any Topic goes live</td>
           </tr>
           <tr>
-            <td><strong>Integration lag</strong></td>
-            <td>No E2E test for weeks</td>
-            <td>Mock APIs Day 3 + access requests Week 1</td>
+            <td><strong>Identity extract that looks finished</strong></td>
+            <td>A pretty JSON can still be the wrong person</td>
+            <td>Contract the fields. The agent does not improvise them</td>
           </tr>
           <tr>
-            <td><strong>Scope explosion</strong></td>
-            <td>15 intents → weak go-live</td>
-            <td>Freeze 3 Topics with Strategist</td>
+            <td><strong>Credit pulled into the chat</strong></td>
+            <td>A helpful agent becomes an ungoverned decision</td>
+            <td>Refuse it. That check stays deterministic, and out of scope</td>
           </tr>
         </tbody>
       </table>
