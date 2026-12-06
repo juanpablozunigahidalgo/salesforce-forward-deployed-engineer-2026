@@ -731,29 +731,6 @@
     border: 0;
   }
 
-  .demo-continue {
-    margin-top: 10px;
-    width: 85%;
-    max-width: 1100px;
-    margin-left: auto;
-    margin-right: auto;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .demo-continue button {
-    background: var(--sf-navy);
-    color: #fff;
-    border: 1px solid #1B96FF;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .demo-continue button:hover { background: var(--sf-blue); }
-
   @media (max-width: 900px) {
     .demo-grid { grid-template-columns: 1fr; }
   }
@@ -1075,7 +1052,7 @@
   </section>
 
   <!-- 7 PART II DEMO -->
-  <section class="slide aws-theme" data-notes="Demo slide. Left: UI screenshots carousel. Right: walkthrough video. Use carousel buttons for images; ArrowRight / Next continues.">
+  <section class="slide aws-theme" data-notes="Demo slide. Left: UI screenshots carousel. Right: walkthrough video. Use carousel buttons for images; ArrowRight / Next for next slide.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part II — What I Built</span>
@@ -1120,10 +1097,6 @@
               allowfullscreen></iframe>
           </div>
         </div>
-      </div>
-
-      <div class="demo-continue">
-        <button type="button" onclick="nextSlide()">Continue →</button>
       </div>
     </div>
   </section>
@@ -1400,32 +1373,9 @@
   </section>
 
   <!-- 13 THANK YOU -->
-  <section class="slide hero-dark" data-notes="Thank panel. Offer live demo. Stop talking.">
-    <div>
-      <span class="eyebrow" style="font-size:13px;">Senior Forward Deployed Engineer — Denmark · JR368805</span>
-    </div>
+  <section class="slide hero-dark" data-notes="Thank panel. Stop talking.">
     <div style="max-width: 820px;">
       <h1 style="font-size: 48px;">Thank You</h1>
-      <p style="font-size: 20px; color: #E0F2FE; margin-top: 14px; line-height: 1.45;">
-        Ready to transfer proven multi-agent delivery onto Agentforce — and ship trusted outcomes across Copenhagen, Stockholm, Göteborg, and European customers.
-      </p>
-      <div style="margin-top: 24px; display:flex; gap: 14px; flex-wrap:wrap; font-size:15px; color:#BAE6FD; align-items:center;">
-        <div><strong>Juan Pablo Zúñiga Hidalgo</strong></div>
-        <div>•</div>
-        <div><a href="https://zunigajp.com/" target="_blank" rel="noopener" style="color:#BAE6FD; text-decoration:none;">zunigajp.com</a></div>
-        <div>•</div>
-        <div><a href="https://github.com/juanpablozunigahidalgo" target="_blank" rel="noopener" style="color:#BAE6FD; text-decoration:none;">GitHub</a></div>
-        <div>•</div>
-        <div>juanpablo.zunigah@gmail.com</div>
-        <div>•</div>
-        <div>+46 72 997 1641</div>
-      </div>
-      <div style="margin-top: 18px; font-size:14px; color:#90D0FE;">
-        Happy to open the live demo or go deeper on any layer.
-      </div>
-    </div>
-    <div style="font-size: 13px; color: #90D0FE;">
-      Appendix next · Press <strong>N</strong> for notes · <strong>← / →</strong> to navigate
     </div>
   </section>
 
