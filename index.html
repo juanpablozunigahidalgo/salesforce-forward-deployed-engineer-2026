@@ -404,18 +404,19 @@
 
   .cover-plan-row {
     display: flex;
-    align-items: stretch;
-    gap: 14px;
+    align-items: flex-start;
+    gap: 16px;
     width: 100%;
   }
 
   .resource-rail {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 10px;
     width: 200px;
     flex-shrink: 0;
+    padding-top: 0;
   }
 
   a.resource-chip {
@@ -459,16 +460,20 @@
   .agenda-strip {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
+    gap: 8px;
     flex: 1;
     min-width: 0;
+    align-self: stretch;
   }
 
   .agenda-seg {
-    border-radius: 10px;
-    padding: 10px 10px 9px;
+    border-radius: 12px;
+    padding: 14px 12px;
     color: #FFFFFF;
-    min-height: 64px;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
   }
   .agenda-seg .seg-min {
     font-size: 11px;
