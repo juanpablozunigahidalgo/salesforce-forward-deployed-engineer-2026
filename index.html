@@ -595,10 +595,13 @@
   .demo-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    height: 100%;
+    gap: 16px;
+    width: 85%;
+    max-width: 1100px;
+    margin: 0 auto;
     min-height: 0;
     align-items: stretch;
+    flex: 1;
   }
 
   .demo-panel {
@@ -634,7 +637,8 @@
   .carousel {
     position: relative;
     flex: 1;
-    min-height: 280px;
+    min-height: 238px;
+    max-height: 38vh;
     background: #0B5CAB;
   }
 
@@ -713,7 +717,8 @@
 
   .demo-video-wrap {
     flex: 1;
-    min-height: 280px;
+    min-height: 238px;
+    max-height: 38vh;
     background: #032D60;
     position: relative;
   }
@@ -727,7 +732,11 @@
   }
 
   .demo-continue {
-    margin-top: 12px;
+    margin-top: 10px;
+    width: 85%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
     display: flex;
     justify-content: flex-end;
   }
@@ -1065,7 +1074,61 @@
     </div>
   </section>
 
-  <!-- 7 PART II → SALESFORCE -->
+  <!-- 7 PART II DEMO -->
+  <section class="slide aws-theme" data-notes="Demo slide. Left: UI screenshots carousel. Right: walkthrough video. Use carousel buttons for images; ArrowRight / Next continues.">
+    <div class="slide-header">
+      <div>
+        <span class="eyebrow">Part II — What I Built</span>
+        <h2>Live Demo — Loan &amp; Onboarding Agent</h2>
+      </div>
+      <span class="time-pill">Demo</span>
+    </div>
+    <div class="content-body" style="justify-content:center; gap:10px;">
+      <div class="demo-grid">
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <h3>Product screens</h3>
+            <span class="hint">Carousel · use ‹ ›</span>
+          </div>
+          <div class="carousel" id="demoCarousel">
+            <div class="carousel-track" id="carouselTrack">
+              <img class="active" src="assets/demo/Image-1.jpg" alt="Demo screen 1">
+              <img src="assets/demo/Image-2.jpg" alt="Demo screen 2">
+              <img src="assets/demo/Image-3.jpg" alt="Demo screen 3">
+              <img src="assets/demo/Image-4.jpg" alt="Demo screen 4">
+              <img src="assets/demo/Image-5.jpg" alt="Demo screen 5">
+              <img src="assets/demo/Image-6.jpg" alt="Demo screen 6">
+            </div>
+            <div class="carousel-nav">
+              <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Previous image">‹</button>
+              <button type="button" class="carousel-btn" id="carouselNext" aria-label="Next image">›</button>
+            </div>
+          </div>
+          <div class="carousel-dots" id="carouselDots" aria-label="Carousel slides"></div>
+        </div>
+
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <h3>Walkthrough video</h3>
+            <span class="hint">Google Drive</span>
+          </div>
+          <div class="demo-video-wrap">
+            <iframe
+              src="https://drive.google.com/file/d/1ak3JoX5-HpjYj6q8udTHk0W4rvMZDyHx/preview"
+              title="Website demo walkthrough"
+              allow="autoplay; encrypted-media"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-continue">
+        <button type="button" onclick="nextSlide()">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 PART II → SALESFORCE -->
   <section class="slide aws-theme" data-notes="Part II 7:30–10:00. Money slide. Same pattern on Agentforce. Close: transfer in weeks, not quarters.">
     <div class="slide-header">
       <div>
@@ -1121,60 +1184,6 @@
           Business problem → agent orchestration → deterministic actions → audit trail → live demo in days.
           Mapping that onto Agentforce is a <em>transfer</em>, not a restart.
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 PART II DEMO -->
-  <section class="slide aws-theme" data-notes="Demo slide. Left: UI screenshots carousel. Right: walkthrough video. Use carousel buttons for images; ArrowRight / Next continues to Part III.">
-    <div class="slide-header">
-      <div>
-        <span class="eyebrow">Part II — What I Built</span>
-        <h2>Live Demo — Loan &amp; Onboarding Agent</h2>
-      </div>
-      <span class="time-pill">Demo</span>
-    </div>
-    <div class="content-body" style="justify-content:flex-start; gap:10px;">
-      <div class="demo-grid">
-        <div class="demo-panel">
-          <div class="demo-panel-head">
-            <h3>Product screens</h3>
-            <span class="hint">Carousel · use ‹ ›</span>
-          </div>
-          <div class="carousel" id="demoCarousel">
-            <div class="carousel-track" id="carouselTrack">
-              <img class="active" src="assets/demo/Image-1.jpg" alt="Demo screen 1">
-              <img src="assets/demo/Image-2.jpg" alt="Demo screen 2">
-              <img src="assets/demo/Image-3.jpg" alt="Demo screen 3">
-              <img src="assets/demo/Image-4.jpg" alt="Demo screen 4">
-              <img src="assets/demo/Image-5.jpg" alt="Demo screen 5">
-              <img src="assets/demo/Image-6.jpg" alt="Demo screen 6">
-            </div>
-            <div class="carousel-nav">
-              <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Previous image">‹</button>
-              <button type="button" class="carousel-btn" id="carouselNext" aria-label="Next image">›</button>
-            </div>
-          </div>
-          <div class="carousel-dots" id="carouselDots" aria-label="Carousel slides"></div>
-        </div>
-
-        <div class="demo-panel">
-          <div class="demo-panel-head">
-            <h3>Walkthrough video</h3>
-            <span class="hint">Google Drive</span>
-          </div>
-          <div class="demo-video-wrap">
-            <iframe
-              src="https://drive.google.com/file/d/1ak3JoX5-HpjYj6q8udTHk0W4rvMZDyHx/preview"
-              title="Website demo walkthrough"
-              allow="autoplay; encrypted-media"
-              allowfullscreen></iframe>
-          </div>
-        </div>
-      </div>
-
-      <div class="demo-continue">
-        <button type="button" onclick="nextSlide()">Continue to Part III →</button>
       </div>
     </div>
   </section>
