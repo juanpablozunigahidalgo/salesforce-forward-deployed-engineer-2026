@@ -1204,7 +1204,7 @@
 </div>
 
 <div class="controls-bar">
-  <div id="slideIndicator" style="font-weight:600; color:#F8FAFC;">Slide 1 / 14 — Cover</div>
+  <div id="slideIndicator" style="font-weight:600; color:#F8FAFC;">Slide 1 / 14</div>
   <div class="nav-buttons">
     <button class="nav-btn" onclick="toggleNotes()">Speaker Notes (N)</button>
     <button class="nav-btn" onclick="prevSlide()">← Prev</button>
@@ -1222,9 +1222,7 @@
 
   function updateSlide() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
-    const titleEl = slides[current].querySelector('h2, h1');
-    const shortTitle = titleEl ? titleEl.innerText.slice(0, 48) : '';
-    indicator.textContent = `Slide ${current + 1} / ${slides.length} — ${shortTitle}`;
+    indicator.textContent = `Slide ${current + 1} / ${slides.length}`;
     progressTrack.style.width = `${((current + 1) / slides.length) * 100}%`;
     notesText.textContent = slides[current].getAttribute('data-notes') || '';
   }
