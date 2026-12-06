@@ -591,6 +591,163 @@
     gap: 24px;
     margin-bottom: 6px;
   }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    height: 100%;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .demo-panel {
+    background: #FFFFFF;
+    border: 1px solid #D8E6F2;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(3, 45, 96, 0.06);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .demo-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #EAF5FE;
+  }
+
+  .demo-panel-head h3 {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .demo-panel-head .hint {
+    font-size: 11px;
+    color: var(--sf-muted);
+    font-weight: 600;
+  }
+
+  .carousel {
+    position: relative;
+    flex: 1;
+    min-height: 280px;
+    background: #0B5CAB;
+  }
+
+  .carousel-track {
+    position: absolute;
+    inset: 0;
+  }
+
+  .carousel-track img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #032D60;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .carousel-track img.active {
+    opacity: 1;
+  }
+
+  .carousel-nav {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    pointer-events: none;
+  }
+
+  .carousel-btn {
+    pointer-events: auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(3, 45, 96, 0.72);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carousel-btn:hover { background: var(--sf-blue); }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px 12px;
+    background: #FFFFFF;
+  }
+
+  .carousel-dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #B0D5F6;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .carousel-dots button.active {
+    background: var(--sf-blue);
+    width: 18px;
+    border-radius: 999px;
+  }
+
+  .demo-video-wrap {
+    flex: 1;
+    min-height: 280px;
+    background: #032D60;
+    position: relative;
+  }
+
+  .demo-video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .demo-continue {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .demo-continue button {
+    background: var(--sf-navy);
+    color: #fff;
+    border: 1px solid #1B96FF;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .demo-continue button:hover { background: var(--sf-blue); }
+
+  @media (max-width: 900px) {
+    .demo-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -968,7 +1125,61 @@
     </div>
   </section>
 
-  <!-- 8 PART III -->
+  <!-- 8 PART II DEMO -->
+  <section class="slide aws-theme" data-notes="Demo slide. Left: UI screenshots carousel. Right: walkthrough video. Use carousel buttons for images; ArrowRight / Next continues to Part III.">
+    <div class="slide-header">
+      <div>
+        <span class="eyebrow">Part II — What I Built</span>
+        <h2>Live Demo — Loan &amp; Onboarding Agent</h2>
+      </div>
+      <span class="time-pill">Demo</span>
+    </div>
+    <div class="content-body" style="justify-content:flex-start; gap:10px;">
+      <div class="demo-grid">
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <h3>Product screens</h3>
+            <span class="hint">Carousel · use ‹ ›</span>
+          </div>
+          <div class="carousel" id="demoCarousel">
+            <div class="carousel-track" id="carouselTrack">
+              <img class="active" src="assets/demo/Image-1.jpg" alt="Demo screen 1">
+              <img src="assets/demo/Image-2.jpg" alt="Demo screen 2">
+              <img src="assets/demo/Image-3.jpg" alt="Demo screen 3">
+              <img src="assets/demo/Image-4.jpg" alt="Demo screen 4">
+              <img src="assets/demo/Image-5.jpg" alt="Demo screen 5">
+              <img src="assets/demo/Image-6.jpg" alt="Demo screen 6">
+            </div>
+            <div class="carousel-nav">
+              <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Previous image">‹</button>
+              <button type="button" class="carousel-btn" id="carouselNext" aria-label="Next image">›</button>
+            </div>
+          </div>
+          <div class="carousel-dots" id="carouselDots" aria-label="Carousel slides"></div>
+        </div>
+
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <h3>Walkthrough video</h3>
+            <span class="hint">Google Drive</span>
+          </div>
+          <div class="demo-video-wrap">
+            <iframe
+              src="https://drive.google.com/file/d/1ak3JoX5-HpjYj6q8udTHk0W4rvMZDyHx/preview"
+              title="Website demo walkthrough"
+              allow="autoplay; encrypted-media"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-continue">
+        <button type="button" onclick="nextSlide()">Continue to Part III →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 PART III -->
   <section class="slide" data-notes="Part III 0–2:30. Approach ≠ full solution. YES/NO judgment is the senior signal.">
     <div class="slide-header">
       <div>
@@ -1269,11 +1480,78 @@
   const notesText = document.getElementById('notesText');
   let current = 0;
 
+  const carouselImgs = Array.from(document.querySelectorAll('#carouselTrack img'));
+  const carouselDots = document.getElementById('carouselDots');
+  const carouselPrev = document.getElementById('carouselPrev');
+  const carouselNext = document.getElementById('carouselNext');
+  let carouselIndex = 0;
+  let carouselTimer = null;
+
+  function renderCarousel() {
+    carouselImgs.forEach((img, i) => img.classList.toggle('active', i === carouselIndex));
+    if (carouselDots) {
+      Array.from(carouselDots.children).forEach((dot, i) => {
+        dot.classList.toggle('active', i === carouselIndex);
+      });
+    }
+  }
+
+  function goCarousel(delta) {
+    if (!carouselImgs.length) return;
+    carouselIndex = (carouselIndex + delta + carouselImgs.length) % carouselImgs.length;
+    renderCarousel();
+  }
+
+  function startCarouselAutoplay() {
+    stopCarouselAutoplay();
+    carouselTimer = setInterval(() => goCarousel(1), 4000);
+  }
+
+  function stopCarouselAutoplay() {
+    if (carouselTimer) clearInterval(carouselTimer);
+    carouselTimer = null;
+  }
+
+  if (carouselDots && carouselImgs.length) {
+    carouselImgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Go to image ${i + 1}`);
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        carouselIndex = i;
+        renderCarousel();
+        startCarouselAutoplay();
+      });
+      carouselDots.appendChild(dot);
+    });
+  }
+
+  if (carouselPrev) {
+    carouselPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goCarousel(-1);
+      startCarouselAutoplay();
+    });
+  }
+  if (carouselNext) {
+    carouselNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goCarousel(1);
+      startCarouselAutoplay();
+    });
+  }
+
   function updateSlide() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     indicator.textContent = `Slide ${current + 1} / ${slides.length}`;
     progressTrack.style.width = `${((current + 1) / slides.length) * 100}%`;
     notesText.textContent = slides[current].getAttribute('data-notes') || '';
+
+    const onDemo = slides[current].classList.contains('aws-theme')
+      && slides[current].querySelector('#demoCarousel');
+    if (onDemo) startCarouselAutoplay();
+    else stopCarouselAutoplay();
   }
 
   function nextSlide() { if (current < slides.length - 1) { current++; updateSlide(); } }
@@ -1281,11 +1559,20 @@
   function toggleNotes() { notesDrawer.classList.toggle('open'); }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
-    if (e.key === 'ArrowLeft') prevSlide();
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      nextSlide();
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevSlide();
+    }
     if (e.key.toLowerCase() === 'n') toggleNotes();
   });
 
+  renderCarousel();
   updateSlide();
 </script>
 </body>
