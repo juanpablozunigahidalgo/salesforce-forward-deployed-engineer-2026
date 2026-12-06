@@ -764,7 +764,7 @@
   </section>
 
   <!-- 4 PART II PROBLEM — BUSINESS FIRST -->
-  <section class="slide aws-theme" data-notes="Part II 0–2:00. Keep it simple. Name the MVP. One business sentence. Two jobs only. No stack talk here.">
+  <section class="slide aws-theme" data-notes="Part II 0–2:00. Problem → ask → constraints → goal. Honesty if asked: 2-week competitive MVP Nov 2025, not live bank engagement.">
     <div class="slide-header">
       <div>
         <span class="eyebrow">Part II — What I Built</span>
@@ -772,33 +772,35 @@
       </div>
       <span class="time-pill">10 Min · 1 of 4</span>
     </div>
-    <div class="content-body">
-      <p class="soft-note" style="margin:0;">
-        2-week competitive GenAI MVP (Nov 2025) · shaped for Danske / Nordic banking · not a live bank engagement
-      </p>
-
-      <p class="one-liner" style="font-size:22px; max-width:28ch;">
-        The bank was burning expensive people-time on two moments that decide revenue.
-      </p>
+    <div class="content-body" style="gap:20px;">
+      <div class="card accent-navy" style="padding:22px 24px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--sf-blue); margin-bottom:8px;">The problem</div>
+        <p style="margin:0; font-size:20px; line-height:1.4; color:var(--sf-navy); font-weight:700; max-width:38ch;">
+          Danske Bank was spending heavy resources on loan questions and customer onboarding.
+        </p>
+      </div>
 
       <div class="grid-2">
-        <div class="card accent-navy">
-          <h3>1. Loan questions</h3>
+        <div class="card accent-blue">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--sf-blue); margin-bottom:8px;">What they needed</div>
           <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-text);">
-            The same consumer-loan and mortgage questions, every day. Advisors stuck answering instead of closing.
+            An MVP agent that handles <strong>loan questions</strong> and <strong>onboards users from an ID card photo</strong> — safely and at scale.
           </p>
         </div>
-        <div class="card accent-blue">
-          <h3>2. New-customer onboarding</h3>
-          <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-text);">
-            Joining still meant ID checks and friction. Slow onboarding = lost applicants.
-          </p>
+        <div class="card accent-green">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--sf-green); margin-bottom:8px;">Business constraints</div>
+          <ul class="clean-list">
+            <li>Lower operating cost</li>
+            <li>Stay on Danske’s <strong>AWS</strong> cloud strategy</li>
+            <li>Keep onboarding trusted — no unsafe shortcuts</li>
+          </ul>
         </div>
       </div>
 
-      <div class="card" style="background:var(--sf-light-blue); border-color:#90D0FE;">
-        <p style="margin:0; font-size:15px; line-height:1.45; color:var(--sf-navy);">
-          <strong>Business goal:</strong> one agent that answers loan questions at scale — and onboards new customers safely, without burning the branch.
+      <div class="card" style="background:var(--sf-navy); color:#FFFFFF; border:none;">
+        <p style="margin:0; font-size:15px; line-height:1.45;">
+          <strong style="color:#90D0FE;">Business goal:</strong>
+          one or more agents that answer loan questions at scale and onboard new customers safely — <em>to lower cost without burning the branch</em>.
         </p>
       </div>
     </div>
