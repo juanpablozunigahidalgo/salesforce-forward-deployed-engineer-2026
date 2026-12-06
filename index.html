@@ -476,7 +476,61 @@
   .agenda-seg.t5 { background: #1B96FF; }
   .agenda-seg.t25 { background: #0176D3; }
   .agenda-seg.t45 { background: #0B5CAB; }
-  .agenda-seg.t50 { background: #032D60; }
+  .agenda-seg.t50 {
+    background: transparent;
+    border: 1px solid rgba(144, 208, 254, 0.35);
+    color: #D9ECFA;
+  }
+
+  .cover-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .cover-identity {
+    margin-top: auto;
+    padding-top: 28px;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cover-identity .name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .cover-identity .meta {
+    font-size: 12px;
+    color: #90D0FE;
+    margin-top: 4px;
+    opacity: 0.95;
+  }
+
+  .cover-identity .links {
+    font-size: 12px;
+    color: #90D0FE;
+    text-align: right;
+    line-height: 1.55;
+  }
+
+  .cover-identity .links a {
+    color: #90D0FE;
+    text-decoration: none;
+  }
+
+  .cover-identity .links a:hover { text-decoration: underline; }
+
+  .slide.hero-dark.cover-slide {
+    justify-content: flex-start;
+    padding-bottom: 60px;
+  }
 
   @media (max-width: 900px) {
     .cover-layout {
@@ -524,9 +578,9 @@
 <div class="deck-container">
 
   <!-- 1 COVER -->
-  <section class="slide hero-dark active" data-notes="Welcome the panel. Role: Senior FDE Denmark (JR368805), available Copenhagen–Stockholm–Göteborg. Frame 60 minutes. Resource chips on the right open CV, JD, and docs.">
-    <div class="cover-layout">
-      <div>
+  <section class="slide hero-dark cover-slide active" data-notes="Welcome the panel. Role: Senior FDE Denmark (JR368805), available Copenhagen–Stockholm–Göteborg. Frame 60 minutes. Resource chips on the right open CV, JD, and docs.">
+    <div class="cover-layout" style="flex:1; min-height:0;">
+      <div class="cover-main">
         <h1 style="max-width: 18ch;">Senior Forward Deployed Engineer - Interview Salesforce</h1>
         <div style="height: 28px;" aria-hidden="true"></div>
         <div class="agenda-strip" aria-label="Salesforce FDE interview timeline">
@@ -551,6 +605,19 @@
             <div class="seg-title">Extra time if needed</div>
           </div>
         </div>
+
+        <div class="cover-identity">
+          <div>
+            <div class="name">Juan Pablo Zúñiga Hidalgo</div>
+            <div class="meta">AI Solutions Architect &amp; Full-Stack Builder · Copenhagen · Stockholm · Göteborg</div>
+          </div>
+          <div class="links">
+            <a href="https://zunigajp.com/" target="_blank" rel="noopener">zunigajp.com</a>
+            ·
+            <a href="https://github.com/juanpablozunigahidalgo" target="_blank" rel="noopener">GitHub</a><br>
+            juanpablo.zunigah@gmail.com · +46 72 997 1641
+          </div>
+        </div>
       </div>
 
       <aside class="resource-rail" aria-label="Supporting documents">
@@ -570,19 +637,6 @@
           <div class="chip-sub">SF template · case PDF</div>
         </a>
       </aside>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; gap:16px; flex-wrap:wrap;">
-      <div>
-        <div style="font-size: 19px; font-weight: 700;">Juan Pablo Zúñiga Hidalgo</div>
-        <div style="font-size: 13px; color: #BAE6FD;">AI Solutions Architect &amp; Full-Stack Builder · Copenhagen · Stockholm · Göteborg</div>
-      </div>
-      <div style="font-size: 13px; color: #BAE6FD; text-align:right; line-height:1.55;">
-        <a href="https://zunigajp.com/" target="_blank" rel="noopener" style="color:#BAE6FD; text-decoration:none;">zunigajp.com</a>
-        ·
-        <a href="https://github.com/juanpablozunigahidalgo" target="_blank" rel="noopener" style="color:#BAE6FD; text-decoration:none;">GitHub</a><br>
-        juanpablo.zunigah@gmail.com · +46 72 997 1641
-      </div>
     </div>
   </section>
 
